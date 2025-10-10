@@ -1,0 +1,147 @@
+/* Overlay style for mobile navbar collapse */
+
+/* #root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+} */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../public/fonts/Inter-VariableFont_opsz\,wght.ttf")
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../public/fonts/Poppins-Regular.ttf") format("truetype");
+}
+
+.navbar-wrapper .container .lan span,
+ul li .nav-link {
+  font-size: 20px;
+  color: white;
+}
+ul li .nav-link:hover {
+  text-decoration: underline;
+}
+
+.wide-navbar {
+  max-width: 1300px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.navbar-overlay {
+  position: absolute;
+
+  top: 100%;
+  left: 0;
+  width: 70vw;
+  margin-left: 70px;
+
+  background: #3d4435;
+  z-index: 1050;
+  padding: 2rem 1rem 1rem 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 16px 16px;
+  transition: all 0.3s;
+}
+
+@media (min-width: 992px) {
+  .navbar-overlay {
+    position: static;
+    background: none !important;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+    width: auto;
+  }
+}
+
+#bookBtn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 10px;
+
+  width: 195px;
+  height: 48px;
+
+  background: #e7d9cb;
+  border-radius: 16px;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+@media (max-width: 1200px) {
+  #bookBtn {
+    display: none;
+  }
+}
+
+footer *,
+footer {
+  background-color: #0f110d;
+  color: white;
+  height: auto;
+}
+footer .container .row p {
+  font-size: 16px;
+}
+.modal .modal-content {
+  background-color: var(--background-color);
+}
+.modal {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+#footerLogo {
+  margin: 0 auto;
+  width: 180px;
+  height: 72px;
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
