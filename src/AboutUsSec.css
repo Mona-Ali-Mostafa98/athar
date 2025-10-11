@@ -120,7 +120,7 @@ html[dir="rtl"] #cardContainer p {
     ),
     url("./assets/2.png");
   border-radius: 76.0532px 0px;
-  background-position: center;
+  background-position: -90px;
   background-size: cover;
 
   flex: none;
@@ -131,7 +131,7 @@ html[dir="rtl"] #cardContainer p {
 #imgContainer #secondImg {
   width: 197px;
   height: 546px;
-
+  
   background: linear-gradient(
       0deg,
       rgba(61, 68, 53, 0.1),
@@ -139,7 +139,7 @@ html[dir="rtl"] #cardContainer p {
     ),
     url("./assets/1.jpg");
   border-radius: 75.6692px 0px;
-  background-position: right center;
+  background-position: -200px;
   background-size: cover;
   flex: none;
   order: 1;
@@ -157,7 +157,7 @@ html[dir="rtl"] #cardContainer p {
     ),
     url("./assets/5.png");
   border-radius: 0px 75.6692px;
-  background-position: center;
+  background-position: -220px;
   background-repeat: no-repeat;
   background-size: cover;
 
@@ -308,6 +308,7 @@ html[dir="rtl"] #imgContainer #thirdImg {
 
   #imgContainer #secondImg {
     width: 70px;
+    background-position: -30px;
   }
 }
 

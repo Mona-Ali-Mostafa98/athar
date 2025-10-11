@@ -9,8 +9,8 @@ function Nav() {
   const { t } = useTranslation();
   const location = useLocation();
   return (
-    <nav className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container-fluid">
-      <div className="d-flex justify-content-between align-items-center w-100 me-5 ">
+    <nav className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container">
+      <div className="d-flex justify-content-between align-items-center w-100 ">
         {/* Brand */}
         <NavLink className="navbar-brand me-auto flex-shrink-0" to="/">
           <img src={Logo} />
@@ -32,7 +32,7 @@ function Nav() {
           className="collapse navbar-collapse navbar-overlay justify-content-center navOverlay"
           id="navbarNav"
         >
-          <ul className="navbar-nav gap-5 align-items-center me-auto w-100 ">
+          <ul className="navbar-nav gap-5 align-items-center justify-content-center mx-auto w-100 ">
             <li className="nav-item">
               <NavLink
                 className={({ isActive }) =>
@@ -78,15 +78,15 @@ function Nav() {
               </NavLink>
             </li>
           </ul>
-        </div>
-        <div className="d-flex flex-row align-items-center gap-1 flex-shrink-0 ms-5">
-          <LanguageSwitcher />
-          <img src={globe} alt="globe" />
-          {location.pathname !== "/booking" && (
-            <NavLink to="/booking" className="btn " id="bookBtn">
-              {t("navbar.button")}
-            </NavLink>
-          )}
+          <div className="d-flex flex-row align-items-center gap-1 flex-shrink-0">
+            <LanguageSwitcher />
+            <img src={globe} alt="globe" />
+            {location.pathname !== "/booking" && (
+              <NavLink to="/booking" className="btn " id="bookBtn">
+                {t("navbar.button")}
+              </NavLink>
+            )}
+          </div>
         </div>
       </div>
     </nav>

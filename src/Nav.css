@@ -2,6 +2,9 @@
   .navbar-overlay .nav-link {
     color: #fff !important;
   }
+  #navbarNav{
+    top: 100px;
+  }
 }
 #subNav {
   background-color: #f7f2ee;
@@ -72,7 +75,9 @@
   justify-content: center;
   width: 100%;
 }
-
+.show button.fw-semibold{
+  color: white !important;
+}
 @media (min-width: 992px) {
   .navOverlay {
     position: static !important;
@@ -89,7 +94,7 @@
   }
 
   .navOverlay .nav-link {
-    font-size: 1rem;
+    /* font-size: 1rem; */
     padding: 0.5rem;
   }
 

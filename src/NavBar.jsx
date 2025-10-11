@@ -1,4 +1,4 @@
-import NavLogo from "./assets/NavLogo.png";
+import NavLogo from "./assets/NavLogo.svg";
 import { NavLink } from "react-router-dom";
 import globe from "./assets/icon-global.svg";
 import { useTranslation } from "react-i18next";
@@ -8,7 +8,7 @@ function NavBar() {
   const { t } = useTranslation();
   return (
     <nav
-      className="navbar-wrapper navbar navbar-expand-lg mt-4 wide-navbar navbar-dark container-fluid"
+      className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-dark container"
       id="mainNav"
     >
       <div className="d-flex justify-content-between align-items-center w-100">
@@ -31,8 +31,7 @@ function NavBar() {
           id="navbarNav"
         >
           <ul
-            className="navbar-nav gap-5 align-items-center me-auto"
-            style={{ flex: "0 1 auto" }}
+            className="navbar-nav gap-5 align-items-center justify-content-center mx-auto w-100"
           >
             <li className="nav-item">
               <NavLink
@@ -79,7 +78,7 @@ function NavBar() {
               </NavLink>
             </li>
           </ul>
-          <div className="d-flex  gap-1 flex-shrink-0 ms-4" id="langswitcher">
+          <div className="d-flex  gap-1 flex-shrink-0 d-flex flex-row " id="langswitcher">
             <LanguageSwitcher />
             <img src={globe} alt="globe" />
             <NavLink to="/booking" className="btn m-3" id="bookBtn">
