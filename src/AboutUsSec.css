@@ -86,10 +86,15 @@ html[dir="rtl"] #cardContainer p {
   height: 48px;
   background: #3d4435;
   border-radius: 16px;
-
+  transition: all 0.3s ease;
   flex: none;
   order: 1;
   flex-grow: 0;
+}
+
+#cardContainer a:hover {
+  filter: brightness(0.75);
+  transform: translateY(-5px) scale(1.05);
 }
 
 #imgContainer {
@@ -100,7 +105,8 @@ html[dir="rtl"] #cardContainer p {
   gap: 16px;
   justify-content: center;
   align-items: stretch;
-  padding-top: 30px;
+  width: 630px;
+  margin-left: 60px;
 }
 
 #imgContainer #firstImg {
@@ -133,7 +139,7 @@ html[dir="rtl"] #cardContainer p {
     ),
     url("./assets/1.jpg");
   border-radius: 75.6692px 0px;
-  background-position: center;
+  background-position: right center;
   background-size: cover;
   flex: none;
   order: 1;
@@ -167,13 +173,17 @@ html[dir="rtl"] #cardContainer p {
 html[dir="rtl"] #imgContainer {
   flex-direction: row;
 }
-html[dir="rtl"] #imgContainer img {
-  border-radius: 0 76px 76px 0;
-}
-html[dir="rtl"] #imgContainer img:last-child {
-  border-radius: 76px 0 0 76px;
+html[dir="rtl"] #imgContainer #firstImg {
+  border-radius: 0px 76.0532px;
 }
 
+html[dir="rtl"] #imgContainer #secondImg {
+  border-radius: 75.6692px 0px;
+}
+
+html[dir="rtl"] #imgContainer #thirdImg {
+  border-radius: 75.6692px 0px;
+}
 @media (max-width: 1400px) {
   #cardContainer {
     padding: 0 2px;

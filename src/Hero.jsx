@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import Navbar from "./Navbar";
+import Navbar from "./NavBar";
 import { Link } from "react-router-dom";
 import "./Hero.css";
 
@@ -10,7 +10,8 @@ function Hero() {
       <Navbar />
       <div className="container d-flex align-items-center justify-content-center min-vh-100">
         <div className="heroCard text-center text-white">
-          <h2 className="display-3 fw-bold mb-4">{t("hero.title")}</h2>
+          <h2 className="w-75 mx-auto">{t("hero.title")}</h2>
+          <h2 className="mb-4 w-75 mx-auto">{t("hero.subtitle")}</h2>
           <Link to={"/services"} className="btn text-decoration-none">
             {t("hero.link")}
           </Link>

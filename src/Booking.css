@@ -1,11 +1,19 @@
 #booking {
   background-color: #f7f2ee;
+  height: auto;
 }
 
 #subBtn {
   background-color: #3d4435;
   color: white;
   border: none;
+  transition: all 0.3s ease;
+}
+
+#subBtn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-5px) scale(1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 #goHomeBtn {

@@ -84,7 +84,7 @@ function ContactForm() {
   };
 
   return (
-    <div className="formSec">
+    <div className="formSec pe-5">
       <form className="row g-3" onSubmit={handleSubmit} noValidate>
         <div className="col-md-6">
           <label htmlFor="fname" className="form-label">
@@ -224,10 +224,7 @@ function ContactForm() {
           <div className="popup-content">
             <h4>{t("contactpopup.title")}</h4>
             <p>{t("contactpopup.desc")}</p>
-            <button
-              className="btn btn-dark"
-              onClick={handleSubmitok}
-            >
+            <button className="btn btn-dark" onClick={handleSubmitok}>
               {t("contactpopup.link")}
             </button>
           </div>

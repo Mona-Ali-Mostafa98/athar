@@ -10,10 +10,10 @@ function ServicesSec() {
   return (
     <div className="ourServices">
       <div className="innerContainer">
-        <div className="titleContainer container">
+        <div className="titleContainer ">
           <h2>{t("services.title")}</h2>
         </div>
-        <div className="container">
+        <div>
           <div className="row mt-3 ">
             <ServicesCard
               img={card1}

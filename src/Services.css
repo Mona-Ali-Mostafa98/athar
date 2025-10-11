@@ -4,3 +4,11 @@
 .subtitle {
   color: #f7f2ee;
 }
+
+.titleContainer h2 {
+  font-size: 56px;
+}
+
+html[dir="rtl"] .services h2 {
+  font-family: "IBM Plex Sans Arabic light";
+}

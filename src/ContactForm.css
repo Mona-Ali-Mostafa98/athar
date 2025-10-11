@@ -103,6 +103,13 @@
   line-height: 19px;
   text-align: center;
   color: #0d0e0b;
+  transition: all 0.3s ease;
+}
+
+.submitBtn:hover {
+  filter: brightness(0.95);
+  transform: translateY(-5px) scale(1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 #fname,
@@ -118,6 +125,25 @@
 html[dir="rtl"] .formSec,
 .submitBtn {
   font-family: "IBM Plex Sans Arabic";
+}
+
+html[dir="rtl"] #fname,
+html[dir="rtl"] #lname,
+html[dir="rtl"] #phone,
+html[dir="rtl"] #countrycode,
+html[dir="rtl"] #email,
+html[dir="rtl"] #address,
+html[dir="rtl"] #message {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] #email::placeholder,
+html[dir="rtl"] #address::placeholder,
+html[dir="rtl"] #fname::placeholder,
+html[dir="rtl"] #lname::placeholder,
+html[dir="rtl"] #phone::placeholder {
+  text-align: right;
 }
 
 @media (max-width: 991.98px) {

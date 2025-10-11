@@ -7,7 +7,7 @@ function AboutUs() {
   const { t } = useTranslation();
   return (
     <div className="aboutus">
-      <div className="container">
+      <div className="container-fluid px-5">
         <Nav />
         <div
           id="firstSec"

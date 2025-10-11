@@ -13,7 +13,6 @@
   flex-direction: row;
   align-items: center;
   padding: 0px;
-  gap: 32px;
 
   position: relative;
   width: 1280px;
@@ -24,12 +23,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
   padding: 0px;
   gap: 32px;
-  flex: none;
+  flex: end;
   order: 0;
   flex-grow: 0;
+  width: 75%;
 }
 
 .infoSec h2 {
@@ -48,7 +47,7 @@
 html[dir="rtl"] .infoSec h2 {
   width: auto;
 
-  font-family: "IBM Plex Sans Arabic";
+  font-family: "IBM Plex Sans Arabic light";
   font-style: normal;
   font-weight: 600;
   font-size: 40px;
@@ -80,7 +79,7 @@ html[dir="rtl"] .infoSec h2 {
 html[dir="rtl"] #contactPara {
   width: auto;
 
-  font-family: "IBM Plex Sans Arabic";
+  font-family: "IBM Plex Sans Arabic light";
   font-style: normal;
   font-weight: 400;
   font-size: 20px;
@@ -96,7 +95,7 @@ html[dir="rtl"] #contactPara {
 
 .infoSec .email h5,
 .infoSec .call h5 {
-  font-family: "IBM Plex Sans Arabic";
+  font-family: "IBM Plex Sans Arabic light";
 }
 
 .email {
@@ -106,7 +105,7 @@ html[dir="rtl"] #contactPara {
   align-items: center;
   padding: 24px;
   width: 95%;
-  height: 146px;
+  height: auto;
 
   background: #3d4435;
   border-radius: 24px;
@@ -114,6 +113,13 @@ html[dir="rtl"] #contactPara {
   flex: none;
   order: 1;
   flex-grow: 0;
+  transition: all 0.3s ease;
+}
+
+.email:hover {
+  filter: brightness(1.15);
+  transform: translateY(-5px) scale(1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
 .email img {
@@ -158,28 +164,31 @@ html[dir="rtl"] #contactPara {
 }
 
 .call {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 24px;
-  padding-top: 40px;
-  gap: 8px;
 
   width: 95%;
-  height: 146px;
+  height: auto;
   border: 1px solid #0d0e0b;
   border-radius: 24px;
 
   flex: none;
   order: 2;
   flex-grow: 0;
+  transition: all 0.3s ease;
+}
+
+.call:hover {
+  filter: brightness(1.15);
+  transform: translateY(-5px) scale(1);
+  box-shadow: 0 8px 16px #3d4435;
 }
 
 .call h5 {
   width: 81px;
-  height: 29px;
 
   font-family: "Inter";
   font-style: normal;
@@ -196,13 +205,10 @@ html[dir="rtl"] #contactPara {
 }
 
 .call p {
-  height: 29px;
-
   font-family: "Inter";
   font-style: normal;
   font-weight: 300;
-  font-size: 24px;
-  line-height: 29px;
+  font-size: 20px;
   text-align: center;
   color: #3d4435;
   flex: none;

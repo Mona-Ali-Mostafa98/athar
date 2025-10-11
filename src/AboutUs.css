@@ -4,13 +4,13 @@
 }
 
 .aboutImg {
-  width: 1280px;
-  height: 549px;
+  width: 1480px;
+  height: 649px;
 
   background: url(./assets/aboutus.jpg);
-  background-position: center;
+  background-position: bottom;
   background-repeat: no-repeat;
-  background-size: 1280px;
+  background-size: 1480px;
   border-radius: 32px;
   flex: none;
   order: 0;
@@ -23,7 +23,7 @@
 html[dir="rtl"] #firstSec h1 {
   width: auto;
   height: 84px;
-  font-family: "IBM Plex Sans Arabic";
+  font-family: "IBM Plex Sans Arabic light";
   font-style: normal;
   font-weight: 600;
   font-size: 56px;
@@ -38,10 +38,10 @@ html[dir="rtl"] #firstSec h1 {
 }
 
 html[dir="rtl"] #firstSec p {
-  width: auto;
+  width: 1380px;
   height: auto;
 
-  font-family: "IBM Plex Sans Arabic";
+  font-family: "IBM Plex Sans Arabic light";
   font-style: normal;
   font-weight: 400;
   font-size: 20px;

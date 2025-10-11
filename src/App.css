@@ -59,30 +59,71 @@ ul li .nav-link {
   font-size: 20px;
   color: white;
 }
+
 ul li .nav-link:hover {
   text-decoration: underline;
 }
 
 .wide-navbar {
-  max-width: 1300px;
-  margin: 0 auto;
-  width: 100%;
+  max-width: 1700px;
 }
 
-.navbar-overlay {
-  position: absolute;
+@media (max-width: 1700px) {
+  .wide-navbar {
+    max-width: 1400px;
+  }
+}
 
-  top: 100%;
-  left: 0;
-  width: 70vw;
-  margin-left: 70px;
+@media (min-width: 992px) {
+  .wide-navbar .container,
+  .navbar-wrapper .container,
+  .wide-navbar > .d-flex,
+  .navbar-wrapper > .d-flex,
+  .wide-navbar .d-flex.justify-content-between,
+  .navbar-wrapper .d-flex.justify-content-between {
+    justify-content: flex-start !important;
+    align-items: center;
+    gap: 1rem;
+  }
 
-  background: #3d4435;
-  z-index: 1050;
-  padding: 2rem 1rem 1rem 1rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  border-radius: 0 0 16px 16px;
-  transition: all 0.3s;
+  .wide-navbar .collapse.navbar-collapse,
+  .navbar-wrapper .collapse.navbar-collapse {
+    justify-content: flex-start !important;
+  }
+
+  .wide-navbar .container > .d-flex.flex-shrink-0,
+  .navbar-wrapper .container > .d-flex.flex-shrink-0,
+  .wide-navbar > .d-flex > .d-flex.flex-shrink-0,
+  .navbar-wrapper > .d-flex > .d-flex.flex-shrink-0,
+  .wide-navbar .d-flex.flex-shrink-0,
+  .navbar-wrapper .d-flex.flex-shrink-0 {
+    margin-left: auto;
+  }
+
+  .wide-navbar .navbar-brand + .collapse.navbar-collapse .navbar-nav,
+  .navbar-wrapper .navbar-brand + .collapse.navbar-collapse .navbar-nav {
+    margin-left: 0.5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  html[dir="ltr"] .wide-navbar .container,
+  html[dir="ltr"] .navbar-wrapper .container,
+  html[dir="ltr"] .wide-navbar > .d-flex,
+  html[dir="ltr"] .navbar-wrapper > .d-flex,
+  html[dir="ltr"] .wide-navbar .d-flex.justify-content-between,
+  html[dir="ltr"] .navbar-wrapper .d-flex.justify-content-between {
+    justify-content: flex-start !important;
+  }
+
+  html[dir="ltr"] .wide-navbar .container > .d-flex.flex-shrink-0,
+  html[dir="ltr"] .navbar-wrapper .container > .d-flex.flex-shrink-0,
+  html[dir="ltr"] .wide-navbar > .d-flex > .d-flex.flex-shrink-0,
+  html[dir="ltr"] .navbar-wrapper > .d-flex > .d-flex.flex-shrink-0,
+  html[dir="ltr"] .wide-navbar .d-flex.flex-shrink-0,
+  html[dir="ltr"] .navbar-wrapper .d-flex.flex-shrink-0 {
+    margin-left: auto;
+  }
 }
 
 @media (min-width: 992px) {
@@ -112,6 +153,13 @@ ul li .nav-link:hover {
   flex: none;
   order: 1;
   flex-grow: 0;
+  transition: all 0.3s ease;
+}
+
+#bookBtn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-5px) scale(1);
+  box-shadow: 0 4px 4px rgba(255, 255, 255, 0.679);
 }
 
 @media (max-width: 1200px) {
@@ -144,4 +192,8 @@ footer .container .row p {
   flex: none;
   order: 0;
   flex-grow: 0;
+}
+
+.contact {
+  background-color: #f7f2ee;
 }

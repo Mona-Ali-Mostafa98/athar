@@ -7,9 +7,12 @@ import LanguageSwitcher from "./components/languageSwitcher/LanguageSwitcher";
 function NavBar() {
   const { t } = useTranslation();
   return (
-    <nav className="navbar-wrapper navbar navbar-expand-lg mt-4 wide-navbar navbar-dark">
-      <div className="container d-flex align-items-center justify-content-between ">
-        <NavLink className="navbar-brand me-3" to="/">
+    <nav
+      className="navbar-wrapper navbar navbar-expand-lg mt-4 wide-navbar navbar-dark container-fluid"
+      id="mainNav"
+    >
+      <div className="d-flex justify-content-between align-items-center w-100">
+        <NavLink className="navbar-brand " to="/">
           <img src={NavLogo} />
         </NavLink>
         <button
@@ -23,13 +26,12 @@ function NavBar() {
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-
         <div
           className="collapse navbar-collapse navbar-overlay justify-content-center"
           id="navbarNav"
         >
           <ul
-            className="navbar-nav gap-4 align-items-center mx-auto"
+            className="navbar-nav gap-5 align-items-center me-auto"
             style={{ flex: "0 1 auto" }}
           >
             <li className="nav-item">
@@ -79,7 +81,7 @@ function NavBar() {
           </ul>
         </div>
         {/* Right side: Language Switcher, Globe, and Appointment Button */}
-        <div className="d-flex align-items-center gap-2 flex-shrink-0 ms-3">
+        <div className="d-flex  gap-1 flex-shrink-0 ms-4">
           <LanguageSwitcher />
           <img src={globe} alt="globe" />
           <NavLink to="/booking" className="btn m-3" id="bookBtn">

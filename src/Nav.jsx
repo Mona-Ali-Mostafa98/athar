@@ -9,10 +9,10 @@ function Nav() {
   const { t } = useTranslation();
   const location = useLocation();
   return (
-    <nav className="navbar-wrapper navbar navbar-expand-lg pt-4" id="subNav">
-      <div className="container d-flex align-items-center justify-content-between flex-nowrap">
+    <nav className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-dark container-fluid">
+      <div className="d-flex justify-content-between align-items-center w-100 me-5 ">
         {/* Brand */}
-        <NavLink className="navbar-brand me-3 flex-shrink-0" to="/">
+        <NavLink className="navbar-brand me-auto flex-shrink-0" to="/">
           <img src={Logo} />
         </NavLink>
         {/* Toggle Button for mobile */}
@@ -32,7 +32,7 @@ function Nav() {
           className="collapse navbar-collapse navbar-overlay justify-content-center navOverlay"
           id="navbarNav"
         >
-          <ul className="navbar-nav gap-5 align-items-center mx-auto">
+          <ul className="navbar-nav gap-5 align-items-center me-auto w-100 ">
             <li className="nav-item">
               <NavLink
                 className={({ isActive }) =>
@@ -80,11 +80,11 @@ function Nav() {
           </ul>
         </div>
         {/* Right side: Language Switcher, Globe, and Appointment Button */}
-        <div className="d-flex align-items-center gap-2 flex-shrink-0 ms-3">
+        <div className="d-flex align-items-center gap-1 flex-shrink-0 ms-5">
           <LanguageSwitcher />
           <img src={globe} alt="globe" />
           {location.pathname !== "/booking" && (
-            <NavLink to="/booking" className="btn m-3" id="bookBtn">
+            <NavLink to="/booking" className="btn " id="bookBtn">
               {t("navbar.button")}
             </NavLink>
           )}

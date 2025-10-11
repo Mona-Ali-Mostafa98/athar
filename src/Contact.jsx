@@ -3,7 +3,7 @@ import ContactUsSec from "./ContactUsSec";
 
 function Contact() {
   return (
-    <div>
+    <div className="contact">
       <Nav />
       <ContactUsSec />
     </div>

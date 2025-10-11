@@ -10,8 +10,11 @@ function WhyChooseUs() {
         <div className="sectionTitle">
           <h2>{t("choose.title")}</h2>
         </div>
-        <div className="container">
-          <div className="row" id="infoCards">
+        <div>
+          <div
+            className="row d-flex justify-content-center gap-4"
+            id="infoCards"
+          >
             <Card header={t("choose.header1")} desc={t("choose.para1")} />
             <Card header={t("choose.header2")} desc={t("choose.para2")} />
             <Card header={t("choose.header3")} desc={t("choose.para3")} />

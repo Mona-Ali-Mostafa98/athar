@@ -38,7 +38,7 @@ html[dir="rtl"] .sectionTitle h2 {
   width: auto;
   height: 84px;
 
-  font-family: "IBM Plex Sans Arabic";
+  font-family: "IBM Plex Sans Arabic light";
   font-style: normal;
   font-weight: 800;
   font-size: 56px;
@@ -51,18 +51,7 @@ html[dir="rtl"] .sectionTitle h2 {
   flex-grow: 0;
 }
 
-#infoCards {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 20px;
-  flex: none;
-  order: 1;
-  align-self: stretch;
-  flex-grow: 0;
-}
-#infoCards #cards{
+#infoCards #cards {
   width: 23%;
 }
 @media (max-width: 1200px) {
@@ -78,13 +67,13 @@ html[dir="rtl"] .sectionTitle h2 {
     align-items: center;
     justify-content: center;
   }
-  #infoCards #cards{
+  #infoCards #cards {
     width: 40%;
   }
 }
 
 @media (max-width: 992px) {
-  #infoCards #cards{
+  #infoCards #cards {
     width: 85%;
   }
 }
