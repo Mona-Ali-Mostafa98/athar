@@ -61,6 +61,7 @@ html[dir="rtl"] .sectionTitle h2 {
 
   html[dir="rtl"] .sectionTitle h2 {
     text-align: center;
+    font-size: 32px;
   }
 
   #infoCards {
@@ -88,7 +89,7 @@ html[dir="rtl"] .sectionTitle h2 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-left: 20px;
+    margin: 0 auto;
     width: 100vw;
   }
 }

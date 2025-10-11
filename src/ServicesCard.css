@@ -101,6 +101,9 @@ html[dir="rtl"] #serviceCard p,
     margin-bottom: 10px;
     height: 560px;
   }
+  html[dir="rtl"] .titleContainer h2{
+    font-size: 28px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -119,11 +122,13 @@ html[dir="rtl"] #serviceCard p,
     gap: 10px;
   }
 
-  #serviceCard h2 {
+  #serviceCard h2
+  ,html[dir="rtl"] #serviceCard h5 {
     font-size: 20px;
   }
 
-  #serviceCard p {
+  #serviceCard p
+  ,html[dir="rtl"] #serviceCard p {
     font-size: 16px;
   }
 }
