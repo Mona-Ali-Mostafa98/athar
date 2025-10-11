@@ -310,6 +310,9 @@ html[dir="rtl"] #imgContainer #thirdImg {
     width: 70px;
     background-position: -30px;
   }
+  #imgContainer #thirdImg{
+    background-position: -50px;
+  }
 }
 
 @media (max-width: 991.98px) {
