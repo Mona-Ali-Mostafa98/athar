@@ -13,7 +13,9 @@
 #subNav {
   background-color: #f7f2ee;
 }
-
+.navbar-wrapper {
+  z-index: 1060;
+}
 .navbar-light .navbar-toggler {
   border-color: rgba(0, 0, 0, 0.2);
 }
@@ -43,7 +45,7 @@
 }
 
 .navOverlay {
-  position: fixed;
+  /* position: fixed; */
   top: 0;
   left: 0;
   width: 100%;
@@ -107,6 +109,10 @@
     margin-top: 0;
     width: auto;
   }
+  .navbar-wrapper {
+    padding-top: 3rem; 
+    padding-bottom: 0; 
+  }
 }
 
 @media (max-width: 1200px) {
@@ -127,6 +133,10 @@
 }
 
 @media (min-width: 992px) {
+  .navbar-wrapper {
+    position: relative; 
+    background-color: transparent; 
+  }
   .wide-navbar .container,
   .navbar-wrapper .container,
   .wide-navbar > .d-flex,
@@ -179,6 +189,7 @@
 }
 
 @media (max-width: 500px) {
+  .heroSection #mainNav { top: 3rem; }
   .wide-navbar {
     width: 100%;
     padding: 0 10px;
@@ -219,4 +230,7 @@
     width: 80%;
     padding: 0 15px;
   }
+}
+@media (width: 412px) {
+  .heroSection #mainNav { top: 8rem; }
 }
