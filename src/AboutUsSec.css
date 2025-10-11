@@ -2,7 +2,14 @@
   padding: 15px;
   background-color: #f7f2ee;
 }
-
+html[dir="rtl"] .aboutSection .about-inner{
+  margin-right: 80px;
+}
+@media (max-width:991px){
+  html[dir="rtl"] .aboutSection .about-inner{
+    margin-right: 0;
+  }
+}
 #cardContainer {
   display: flex;
   flex-direction: column;

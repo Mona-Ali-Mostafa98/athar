@@ -11,7 +11,7 @@ function NavBar() {
       className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-dark container"
       id="mainNav"
     >
-      <div className="d-flex justify-content-between align-items-center w-100">
+      <div className="d-flex justify-content-evenly align-items-center w-100">
         <NavLink className="navbar-brand " to="/">
           <img src={NavLogo} />
         </NavLink>

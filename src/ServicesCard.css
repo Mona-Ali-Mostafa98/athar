@@ -52,7 +52,7 @@ html[dir="rtl"] #serviceCard h5 {
   font-style: normal;
   font-weight: 600;
   font-size: 32px;
-  text-align: right;
+  text-align: center;
   color: #f7f2ee;
   flex: none;
   order: 0;
@@ -111,6 +111,12 @@ html[dir="rtl"] #serviceCard p,
     margin-left: 10px;
     margin-bottom: 10px;
     height: 600px;
+  }
+  #serviceCard .servicescardtext{
+    text-align: center;
+  }
+  #serviceCard .servicescardtext .btn{
+    align-self: center;
   }
 }
 

@@ -38,6 +38,10 @@ html[dir="rtl"] .titleContainer h2 {
   align-self: stretch;
   flex-grow: 0;
 }
+html[dir="rtl"] .ourServices .innerContainer{
+  width: 80vw;
+  margin-right: -100px;
+}
 
 @media (max-width: 1200px) {
   .titleContainer {
@@ -46,6 +50,9 @@ html[dir="rtl"] .titleContainer h2 {
   html[dir="rtl"] .titleContainer h2 {
     width: auto;
     text-align: center;
+  }
+  html[dir="rtl"] .ourServices .innerContainer{
+    margin-right: 0;
   }
 }
 

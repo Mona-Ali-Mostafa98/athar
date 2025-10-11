@@ -10,9 +10,9 @@ function Nav() {
   const location = useLocation();
   return (
     <nav className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container">
-      <div className="d-flex justify-content-between align-items-center w-100 ">
+      <div className="d-flex justify-content-evenly align-items-center w-100 ">
         {/* Brand */}
-        <NavLink className="navbar-brand me-auto flex-shrink-0" to="/">
+        <NavLink className="navbar-brand flex-shrink-0" to="/">
           <img src={Logo} />
         </NavLink>
         {/* Toggle Button for mobile */}
