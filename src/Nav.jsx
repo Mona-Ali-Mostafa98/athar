@@ -40,7 +40,7 @@ function Nav() {
   return (
     <nav
       ref={navRef}
-      className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container sticky-top"
+      className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container"
     >
       <div className="d-flex justify-content-evenly align-items-center w-100 container gap-5">
         <NavLink className="navbar-brand flex-shrink-0" to="/">
