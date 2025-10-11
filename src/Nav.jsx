@@ -5,17 +5,47 @@ import LanguageSwitcher from "./components/languageSwitcher/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import "./Nav.css";
 import { useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+
 function Nav() {
   const { t } = useTranslation();
   const location = useLocation();
+  const navRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        const navbar = document.getElementById("navbarNav");
+        if (navbar && navbar.classList.contains("show")) {
+          document.querySelector(".navbar-toggler").click();
+        }
+      }
+    }
+
+    function handleScroll() {
+      const navbar = document.getElementById("navbarNav");
+      if (navbar && navbar.classList.contains("show")) {
+        document.querySelector(".navbar-toggler").click();
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
   return (
-    <nav className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container">
-      <div className="d-flex justify-content-evenly align-items-center w-100 ">
-        {/* Brand */}
+    <nav
+      ref={navRef}
+      className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container"
+    >
+      <div className="d-flex justify-content-evenly align-items-center w-100 container gap-5">
         <NavLink className="navbar-brand flex-shrink-0" to="/">
           <img src={Logo} />
         </NavLink>
-        {/* Toggle Button for mobile */}
         <button
           className="navbar-toggler d-lg-none"
           type="button"
@@ -27,7 +57,6 @@ function Nav() {
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-        {/* Centered Nav links */}
         <div
           className="collapse navbar-collapse navbar-overlay justify-content-center navOverlay"
           id="navbarNav"

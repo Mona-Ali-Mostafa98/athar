@@ -16,7 +16,7 @@
   align-items: center;
   padding: 0 20px;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1480px;
   margin: 0 auto;
   min-height: 500px;
 }
@@ -239,7 +239,7 @@ html[dir="rtl"] #contactPara {
 
 @media (max-width: 500px) {
   .ContactUsSec {
-    padding: 30px 15px;
+    padding: 30px 0px;
   }
 
   .innerContact {
@@ -276,5 +276,14 @@ html[dir="rtl"] #contactPara {
 
   .email p {
     font-size: 20px;
+  }
+
+  #form {
+    padding-left: 30px;
+  }
+
+  html[dir="rtl"] #form {
+    padding-left: 0;
+    padding-right: 30px;
   }
 }

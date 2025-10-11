@@ -2,8 +2,12 @@
   .navbar-overlay .nav-link {
     color: #fff !important;
   }
-  #navbarNav{
+  #navbarNav {
     top: 100px;
+  }
+  .navbar-toggler {
+    border: none !important;
+    padding: 0;
   }
 }
 #subNav {
@@ -75,7 +79,7 @@
   justify-content: center;
   width: 100%;
 }
-.show button.fw-semibold{
+.show button.fw-semibold {
   color: white !important;
 }
 @media (min-width: 992px) {
@@ -87,7 +91,7 @@
     padding: 0;
     width: auto;
   }
-  
+
   .navOverlay .navbar-nav {
     flex-direction: row;
     gap: 2rem !important;

@@ -8,7 +8,7 @@ function WhyChooseUs() {
     <div className="whyChooseUs">
       <div className="elements mx-4">
         <div className="sectionTitle">
-          <h2 className="mx-4">{t("choose.title")}</h2>
+          <h2>{t("choose.title")}</h2>
         </div>
         <div id="infoSection">
           <div

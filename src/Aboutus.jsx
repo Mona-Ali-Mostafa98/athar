@@ -7,8 +7,8 @@ function AboutUs() {
   const { t } = useTranslation();
   return (
     <div className="aboutus">
-        <Nav />
-      <div className="container">
+      <Nav />
+      <div>
         <div
           id="firstSec"
           className="d-flex flex-column align-items-center gap-3 text-center mt-5"

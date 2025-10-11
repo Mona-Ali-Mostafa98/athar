@@ -45,13 +45,12 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("../public/fonts/Inter-VariableFont_opsz\,wght.ttf")
-    format("truetype");
+  src: url("/fonts/Inter-VariableFont_opsz\,wght.ttf") format("truetype");
 }
 
 @font-face {
   font-family: "Poppins";
-  src: url("../public/fonts/Poppins-Regular.ttf") format("truetype");
+  src: url("/fonts/Poppins-Regular.ttf") format("truetype");
 }
 
 .navbar-wrapper .container .lan span,
@@ -73,6 +72,12 @@ ul li .nav-link:hover {
     max-width: 1400px;
   }
 }
+
+/* @media (max-width: 500px) {
+  .wide-navbar {
+    width: 400px;
+  }
+} */
 
 @media (min-width: 992px) {
   .wide-navbar .container,
@@ -142,6 +147,7 @@ ul li .nav-link:hover {
     align-items: center;
     backdrop-filter: blur(8px);
     border-radius: 0 0 20px 20px;
+    transition: all 0.3s ease;
   }
 
   .navbar-wrapper .navbar-collapse .navbar-nav {
@@ -150,6 +156,7 @@ ul li .nav-link:hover {
     margin: 0 !important;
     padding: 1rem 0;
     gap: 0.5rem !important;
+    transition: all 0.3s ease;
   }
 
   .navbar-wrapper .navbar-collapse .d-flex {

@@ -13,7 +13,7 @@ function AboutUsSec() {
             <p className="mb-0">{t("about.para")}</p>
             <Link
               to={"/about"}
-              className="btn btn-dark rounded-pill px-4 py-2 mt-5"
+              className="btn btn-dark rounded-pill px-4 py-2 mt-3"
             >
               {t("about.link")}
             </Link>

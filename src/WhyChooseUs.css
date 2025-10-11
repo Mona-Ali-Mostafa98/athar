@@ -78,7 +78,7 @@ html[dir="rtl"] .sectionTitle h2 {
 
 @media (max-width: 500px) {
   .sectionTitle h2 {
-    font-size: 27px;
+    font-size: 32px;
     line-height: 40px;
   }
   .elements {

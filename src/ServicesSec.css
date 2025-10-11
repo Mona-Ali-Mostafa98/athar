@@ -38,7 +38,7 @@ html[dir="rtl"] .titleContainer h2 {
   align-self: stretch;
   flex-grow: 0;
 }
-html[dir="rtl"] .ourServices .innerContainer{
+html[dir="rtl"] .ourServices .innerContainer {
   width: 80vw;
   margin-right: -100px;
 }
@@ -51,7 +51,7 @@ html[dir="rtl"] .ourServices .innerContainer{
     width: auto;
     text-align: center;
   }
-  html[dir="rtl"] .ourServices .innerContainer{
+  html[dir="rtl"] .ourServices .innerContainer {
     margin-right: 0;
   }
 }
@@ -67,9 +67,9 @@ html[dir="rtl"] .ourServices .innerContainer{
     padding: 40px 20px;
   }
   .titleContainer h2 {
-    font-size: 24px;
+    font-size: 32px;
   }
-  #serviceCard .servicescardtext h5{
+  #serviceCard .servicescardtext h5 {
     font-size: 24px;
   }
 }
