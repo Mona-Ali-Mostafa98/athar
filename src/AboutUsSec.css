@@ -1,5 +1,5 @@
 .aboutSection {
-  padding: 56px;
+  padding: 15px;
   background-color: #f7f2ee;
 }
 
@@ -8,11 +8,11 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 0px;
+  /* padding: 0px; */
   gap: 10px;
   margin: 0 auto;
-  width: 630px;
-  height: 384px;
+  width: 43vw;
+  /* height: 384px; */
   flex: none;
   order: 0;
   flex-grow: 0;
@@ -191,7 +191,14 @@ html[dir="rtl"] #imgContainer #thirdImg {
     flex-direction: column;
     align-items: center;
   }
-
+  #aboutContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  #aboutContainer .col-lg-6 {
+    width: 100%;
+  }
   #cardContainer p,
   #cardContainer h2 {
     text-align: center;
@@ -271,6 +278,15 @@ html[dir="rtl"] #imgContainer #thirdImg {
     min-width: 0;
     max-width: 100%;
     border-radius: 24px !important;
+  }
+  #imgContainer #firstImg{
+    background-position: -10px;
+  }
+  #imgContainer #secondImg{
+    background-position: -20px;
+  }
+  #imgContainer #thirdImg{
+    background-position: -20px;
   }
 }
 

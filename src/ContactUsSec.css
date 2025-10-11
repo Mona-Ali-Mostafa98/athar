@@ -5,7 +5,7 @@
 .ContactUsSec {
   width: 100%;
   min-height: auto;
-  padding-top: 50px;
+  padding: 56px 80px;
   background: #f7f2ee;
   overflow-x: hidden;
 }
@@ -27,7 +27,7 @@
   justify-content: center;
   padding: 0 15px;
   gap: 32px;
-  width: 75%;
+  width: 100%;
   max-width: 800px;
   margin: 0 auto;
 }
@@ -230,6 +230,10 @@ html[dir="rtl"] #contactPara {
     width: 100%;
     max-width: 600px;
     padding: 0 15px;
+  }
+  .infoSec .email,
+  .infoSec .call {
+    width: 100%;
   }
 }
 

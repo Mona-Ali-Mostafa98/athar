@@ -62,4 +62,7 @@ html[dir="rtl"] .titleContainer h2 {
   .titleContainer h2 {
     font-size: 24px;
   }
+  #serviceCard .servicescardtext h5{
+    font-size: 24px;
+  }
 }
