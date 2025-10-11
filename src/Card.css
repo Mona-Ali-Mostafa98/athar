@@ -58,3 +58,9 @@ html[dir="rtl"] #cardElements p {
   font-weight: 400;
   font-size: 18px;
 }
+
+@media (max-width: 500px) {
+  #cards {
+    width: 100vw;
+  }
+}

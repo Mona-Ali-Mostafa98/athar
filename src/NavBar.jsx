@@ -79,14 +79,13 @@ function NavBar() {
               </NavLink>
             </li>
           </ul>
-        </div>
-        {/* Right side: Language Switcher, Globe, and Appointment Button */}
-        <div className="d-flex  gap-1 flex-shrink-0 ms-4">
-          <LanguageSwitcher />
-          <img src={globe} alt="globe" />
-          <NavLink to="/booking" className="btn m-3" id="bookBtn">
-            {t("navbar.button")}
-          </NavLink>
+          <div className="d-flex  gap-1 flex-shrink-0 ms-4" id="langswitcher">
+            <LanguageSwitcher />
+            <img src={globe} alt="globe" />
+            <NavLink to="/booking" className="btn m-3" id="bookBtn">
+              {t("navbar.button")}
+            </NavLink>
+          </div>
         </div>
       </div>
     </nav>

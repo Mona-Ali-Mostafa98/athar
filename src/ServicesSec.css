@@ -54,3 +54,12 @@ html[dir="rtl"] .titleContainer h2 {
     text-align: center;
   }
 }
+
+@media (max-width: 500px) {
+  .ourServices {
+    padding: 40px 20px;
+  }
+  .titleContainer h2 {
+    font-size: 24px;
+  }
+}

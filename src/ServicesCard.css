@@ -110,3 +110,20 @@ html[dir="rtl"] #serviceCard p,
     height: 600px;
   }
 }
+
+@media (max-width: 500px) {
+  #serviceCard {
+    margin-left: 10px;
+    margin-bottom: 10px;
+    height: auto;
+    gap: 10px;
+  }
+
+  #serviceCard h2 {
+    font-size: 20px;
+  }
+
+  #serviceCard p {
+    font-size: 16px;
+  }
+}

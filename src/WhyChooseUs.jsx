@@ -10,7 +10,7 @@ function WhyChooseUs() {
         <div className="sectionTitle">
           <h2>{t("choose.title")}</h2>
         </div>
-        <div>
+        <div id="infoSection">
           <div
             className="row d-flex justify-content-center gap-4"
             id="infoCards"

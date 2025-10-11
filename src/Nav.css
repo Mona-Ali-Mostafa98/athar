@@ -7,6 +7,14 @@
   background-color: #f7f2ee;
 }
 
+.navbar-light .navbar-toggler {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.navbar-light .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
 #bookBtn2 {
   display: flex;
   flex-direction: row;
@@ -15,43 +23,79 @@
   padding: 8px 16px;
   gap: 10px;
 
-  width: 195px;
+  width: auto;
+  min-width: 160px;
+  max-width: 195px;
   height: 48px;
 
   background: #3d4435;
   border-radius: 16px;
-
-  flex: none;
-  order: 1;
-  flex-grow: 0;
 
   font-family: "inter";
   color: white;
 }
 
 .navOverlay {
-  position: absolute;
-
-  top: 100%;
+  position: fixed;
+  top: 0;
   left: 0;
-  width: 70vw;
-  margin-left: 70px;
-
-  background: #3d4435;
+  width: 100%;
+  height: 100vh;
+  background: rgba(61, 68, 53, 0.95); /* #3d4435 with opacity */
   z-index: 1050;
-  padding: 2rem 1rem 1rem 1rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  border-radius: 0 0 16px 16px;
-  transition: all 0.3s;
+  padding: 6rem 1rem 1rem 1rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.navOverlay .navbar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem !important;
+}
+
+.navOverlay .nav-link {
+  font-size: 1.25rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.navOverlay .nav-link:hover {
+  transform: scale(1.1);
+}
+
+/* Position the language switcher and booking button in overlay */
+.navOverlay .d-flex {
+  position: relative;
+  margin-top: 2rem;
+  justify-content: center;
+  width: 100%;
 }
 
 @media (min-width: 992px) {
   .navOverlay {
-    position: static;
+    position: static !important;
     background: none !important;
-    box-shadow: none;
+    backdrop-filter: none;
+    height: auto;
     padding: 0;
-    border-radius: 0;
+    width: auto;
+  }
+  
+  .navOverlay .navbar-nav {
+    flex-direction: row;
+    gap: 2rem !important;
+  }
+
+  .navOverlay .nav-link {
+    font-size: 1rem;
+    padding: 0.5rem;
+  }
+
+  .navOverlay .d-flex {
+    position: static;
+    margin-top: 0;
     width: auto;
   }
 }
@@ -62,8 +106,15 @@
   }
 }
 
+* {
+  box-sizing: border-box;
+}
+
 .wide-navbar {
-  width: 1700px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 15px;
 }
 
 @media (min-width: 992px) {
@@ -115,5 +166,48 @@
   html[dir="ltr"] .wide-navbar .d-flex.flex-shrink-0,
   html[dir="ltr"] .navbar-wrapper .d-flex.flex-shrink-0 {
     margin-left: auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .wide-navbar {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .navbar-brand img {
+    max-width: 120px;
+    height: auto;
+  }
+
+  .navbar-toggler {
+    padding: 4px 8px;
+  }
+
+  .navOverlay {
+    width: 100%;
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .wide-navbar .container,
+  .navbar-wrapper .container {
+    padding: 0;
+  }
+
+  .wide-navbar .navbar-collapse,
+  .navbar-wrapper .navbar-collapse {
+    padding: 0 10px;
+  }
+
+  .wide-navbar .d-flex.flex-shrink-0 {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 501px) and (max-width: 991px) {
+  .wide-navbar {
+    width: 80%;
+    padding: 0 15px;
   }
 }

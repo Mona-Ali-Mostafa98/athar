@@ -153,3 +153,21 @@ html[dir="rtl"] #phone::placeholder {
     padding-right: 0;
   }
 }
+
+@media (max-width: 500px) {
+  #fname,
+  #lname,
+  #phone,
+  #countrycode,
+  #email,
+  #address {
+    width: 90vw !important;
+    max-width: 100%;
+  }
+
+  #message {
+    width: 90vw !important;
+    max-width: 100%;
+    height: 150px;
+  }
+}

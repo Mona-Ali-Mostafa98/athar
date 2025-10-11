@@ -9,7 +9,7 @@ function Nav() {
   const { t } = useTranslation();
   const location = useLocation();
   return (
-    <nav className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-dark container-fluid">
+    <nav className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container-fluid">
       <div className="d-flex justify-content-between align-items-center w-100 me-5 ">
         {/* Brand */}
         <NavLink className="navbar-brand me-auto flex-shrink-0" to="/">
@@ -79,8 +79,7 @@ function Nav() {
             </li>
           </ul>
         </div>
-        {/* Right side: Language Switcher, Globe, and Appointment Button */}
-        <div className="d-flex align-items-center gap-1 flex-shrink-0 ms-5">
+        <div className="d-flex flex-row align-items-center gap-1 flex-shrink-0 ms-5">
           <LanguageSwitcher />
           <img src={globe} alt="globe" />
           {location.pathname !== "/booking" && (

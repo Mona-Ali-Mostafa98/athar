@@ -84,9 +84,9 @@ function ContactForm() {
   };
 
   return (
-    <div className="formSec pe-5">
+    <div className="formSec ">
       <form className="row g-3" onSubmit={handleSubmit} noValidate>
-        <div className="col-md-6">
+        <div className="col-sm-12 col-md-6">
           <label htmlFor="fname" className="form-label">
             {t("contactus.fname")} <span className="text-danger">*</span>
           </label>
@@ -104,7 +104,7 @@ function ContactForm() {
             <div className="invalid-feedback">{errors.fname}</div>
           )}
         </div>
-        <div className="col-md-6">
+        <div className="col-sm-12 col-md-6">
           <label htmlFor="lname" className="form-label">
             {t("contactus.lname")} <span className="text-danger">*</span>
           </label>
@@ -122,7 +122,7 @@ function ContactForm() {
             <div className="invalid-feedback">{errors.lname}</div>
           )}
         </div>
-        <div className="col-md-6">
+        <div className="col-sm-12 col-md-6">
           <label htmlFor="countrycode" className="form-label">
             {t("contactus.countrycode")}
           </label>
@@ -141,7 +141,7 @@ function ContactForm() {
             ))}
           </select>
         </div>
-        <div className="col-md-6">
+        <div className="col-sm-12 col-md-6">
           <label htmlFor="phone" className="form-label">
             {t("contactus.phone")} <span className="text-danger">*</span>
           </label>

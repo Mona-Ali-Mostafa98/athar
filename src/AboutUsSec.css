@@ -224,33 +224,50 @@ html[dir="rtl"] #imgContainer #thirdImg {
 }
 
 @media (max-width: 991.98px) {
+  .aboutSection {
+    padding: 40px 20px;
+  }
   #cardContainer {
     width: 100% !important;
     height: auto;
     padding: 0 10px;
+    align-items: center;
   }
   #cardContainer h2 {
-    font-size: 2.5rem;
-    line-height: 2.5rem;
+    font-size: 28px;
+    line-height: 1.2;
+    text-align: center;
   }
   #cardContainer p {
-    font-size: 1.2rem;
+    font-size: 18px;
     height: auto;
-    line-height: 1.5rem;
+    text-align: center;
   }
   html[dir="rtl"] #cardContainer p {
     width: auto;
+    text-align: center;
   }
   #imgContainer {
     width: 100% !important;
     height: auto;
     gap: 8px;
+    flex-direction: row;
+    align-items: center;
+    width: 90vw;
+    margin: 0 auto;
+    border-radius: 16px !important;
+    order: 1;
+  }
+
+  #cardContainer {
+    order: 0;
+    align-items: center;
   }
   #imgContainer #firstImg,
   #imgContainer #secondImg,
   #imgContainer #thirdImg {
-    width: 120px;
-    height: 120px;
+    width: 30%;
+    height: 140px;
     min-width: 0;
     max-width: 100%;
     border-radius: 24px !important;
@@ -258,18 +275,47 @@ html[dir="rtl"] #imgContainer #thirdImg {
 }
 
 @media (max-width: 575.98px) {
+  .aboutSection {
+    padding: 30px 15px;
+  }
   #cardContainer {
     padding: 0 2px;
+  }
+  #cardContainer h2,
+  html[dir="rtl"] #cardContainer h2 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 10px;
+  }
+
+  #cardContainer p,
+  html[dir="rtl"] #cardContainer p {
+    margin-top: 20px;
+    font-size: 14px;
   }
   #imgContainer {
     flex-direction: row;
     align-items: center;
-    gap: 8px;
+    width: 100% !important;
+    order: 1;
+    gap: 12px;
+    margin-top: 16px;
   }
 
-  #imgContainer {
-    width: 80vw;
-    height: 80v;
-    border-radius: 16px !important;
+  #cardContainer {
+    order: 0;
+  }
+
+  #imgContainer #secondImg {
+    width: 70px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  html[dir="rtl"] #cardContainer {
+    order: 0;
+  }
+  html[dir="rtl"] #imgContainer {
+    order: 1;
   }
 }

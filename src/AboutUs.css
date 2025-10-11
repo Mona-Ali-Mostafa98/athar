@@ -60,3 +60,31 @@ html[dir="rtl"] #firstSec p {
     background-position: cover;
   }
 }
+
+@media (max-width: 500px) {
+  .aboutus {
+    width: 100% !important;
+  }
+  #firstSec h1 {
+    font-size: 32px;
+    line-height: 48px;
+  }
+  html[dir="rtl"] #firstSec h1 {
+    font-size: 32px;
+    line-height: 48px;
+  }
+  #firstSec p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  html[dir="rtl"] #firstSec p {
+    font-size: 16px;
+    width: auto;
+    line-height: 24px;
+  }
+  .aboutImg {
+    height: 250px;
+    width: 100%;
+    background-size: cover;
+  }
+}

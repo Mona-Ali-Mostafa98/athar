@@ -67,13 +67,28 @@ html[dir="rtl"] .sectionTitle h2 {
     align-items: center;
     justify-content: center;
   }
-  #infoCards #cards {
-    width: 40%;
-  }
 }
 
 @media (max-width: 992px) {
   #infoCards #cards {
     width: 85%;
+  }
+}
+
+@media (max-width: 500px) {
+  .sectionTitle h2 {
+    font-size: 27px;
+    line-height: 40px;
+  }
+  .elements {
+    width: 100vw;
+  }
+
+  #infoCards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 20px;
+    width: 100vw;
   }
 }

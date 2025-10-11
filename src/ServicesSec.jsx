@@ -14,7 +14,7 @@ function ServicesSec() {
           <h2>{t("services.title")}</h2>
         </div>
         <div>
-          <div className="row mt-3 ">
+          <div className="row mt-3">
             <ServicesCard
               img={card1}
               title={t("services.cardtitle1")}

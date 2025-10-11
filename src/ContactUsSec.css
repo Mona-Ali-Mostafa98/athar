@@ -1,34 +1,35 @@
+* {
+  box-sizing: border-box;
+}
+
 .ContactUsSec {
   width: 100%;
-  height: auto;
+  min-height: auto;
   padding-top: 50px;
   background: #f7f2ee;
-  flex: none;
-  order: 4;
-  align-self: stretch;
-  flex-grow: 0;
+  overflow-x: hidden;
 }
+
 .innerContact {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 0px;
-
-  position: relative;
-  width: 1280px;
-  height: 735px;
+  padding: 0 20px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 500px;
 }
 
 .infoSec {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0px;
+  padding: 0 15px;
   gap: 32px;
-  flex: end;
-  order: 0;
-  flex-grow: 0;
   width: 75%;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 .infoSec h2 {
@@ -62,18 +63,14 @@ html[dir="rtl"] .infoSec h2 {
 }
 
 #contactPara {
-  width: 525px;
-  height: 90px;
-
+  width: 100%;
+  max-width: 525px;
   font-family: "Inter";
   font-style: normal;
   font-weight: 400;
   font-size: 20px;
   line-height: 150%;
   color: #0d0e0b;
-  flex: none;
-  order: 1;
-  flex-grow: 0;
 }
 
 html[dir="rtl"] #contactPara {
@@ -132,9 +129,8 @@ html[dir="rtl"] #contactPara {
 }
 
 .email h5 {
-  width: 299px;
-  height: 29px;
-
+  width: 100%;
+  max-width: 299px;
   font-family: "Inter";
   font-style: normal;
   text-align: center;
@@ -142,14 +138,12 @@ html[dir="rtl"] #contactPara {
   font-size: 24px;
   line-height: 29px;
   color: #f7f2ee;
-  flex: none;
-  order: 0;
-  flex-grow: 0;
 }
 
 .email p {
-  width: 321px;
-  height: 29px;
+  width: 100%;
+  max-width: 321px;
+  margin: 8px 0;
   text-align: center;
   font-family: "Inter";
   font-style: normal;
@@ -233,9 +227,50 @@ html[dir="rtl"] #contactPara {
   .infoSec {
     text-align: center;
     align-items: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 500px) {
+  .ContactUsSec {
+    padding: 30px 15px;
+  }
+
+  .innerContact {
+    padding: 0;
+  }
+
+  .infoSec {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+    padding: 0 10px;
+  }
+
+  .infoSec h2 {
+    width: 100%;
+    font-size: 24px;
+  }
+
+  html[dir="rtl"] .infoSec h2 {
+    font-size: 24px;
+    text-align: center;
   }
 
   #contactPara {
     width: 100%;
+    font-size: 16px;
+  }
+
+  .infoSec .email,
+  .infoSec .call {
+    width: 90vw;
+  }
+
+  .email p {
+    font-size: 20px;
   }
 }
