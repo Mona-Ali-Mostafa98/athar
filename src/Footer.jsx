@@ -14,7 +14,7 @@ function Footer() {
   return (
     <div>
       <footer className=" py-5 px-5">
-        <div className="container-fluid px-5">
+        <div className="container">
           <div className="row text-center text-md-start">
             <div className="col-md-3 mb-3">
               <img src={FooterLogo} className="color-white" id="footerLogo" />
@@ -73,7 +73,7 @@ function Footer() {
               <p>{t("footer.location.address")}</p>
               <h6 className="fw-bold mt-5 fs-4 mb-3">{t("footer.contact")}</h6>
               <ul className="list-unstyled">
-                <li>arabbusinessest@gmail.com</li>
+                <li id="footercsemail">customerservice@aatharr.com</li>
                 <li>+966596475546</li>
               </ul>
             </div>

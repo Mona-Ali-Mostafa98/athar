@@ -1,6 +1,6 @@
 import NavLogo from "./assets/NavLogo.svg";
 import { NavLink } from "react-router-dom";
-import globe from "./assets/icon-global.svg";
+// import globe from "./assets/icon-global.svg";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./components/languageSwitcher/LanguageSwitcher";
 import { useEffect, useRef } from "react";
@@ -110,7 +110,7 @@ function NavBar() {
             id="langswitcher"
           >
             <LanguageSwitcher />
-            <img src={globe} alt="globe" />
+            {/* <img src={globe} alt="globe" /> */}
             <NavLink to="/booking" className="btn m-3" id="bookBtn">
               {t("navbar.button")}
             </NavLink>

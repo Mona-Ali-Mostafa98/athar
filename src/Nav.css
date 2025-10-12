@@ -2,17 +2,28 @@
   .navbar-overlay .nav-link {
     color: #fff !important;
   }
+  #mainNav{
+    padding-top: 3rem !important;
+  }
+  #mainNav .d-flex{
+  padding-inline: 8vw;
+  }
   #navbarNav {
-    top: 100px;
+    top: 108px;
   }
   .navbar-toggler {
     border: none !important;
     padding: 0;
   }
+  #subNav {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: #f7f2ee;
+  }
 }
-#subNav {
-  background-color: #f7f2ee;
-}
+
 .navbar-wrapper {
   z-index: 1060;
 }
@@ -21,7 +32,10 @@
 }
 
 .navbar-light .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%233d4435' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+.navbar-light button{
+  color: #3d4435;
 }
 
 #bookBtn2 {
@@ -86,7 +100,7 @@
 }
 @media (min-width: 992px) {
   .navOverlay {
-    position: static !important;
+    /* position: static !important; */
     background: none !important;
     backdrop-filter: none;
     height: auto;
@@ -105,7 +119,7 @@
   }
 
   .navOverlay .d-flex {
-    position: static;
+    /* position: static; */
     margin-top: 0;
     width: auto;
   }
@@ -134,7 +148,7 @@
 
 @media (min-width: 992px) {
   .navbar-wrapper {
-    position: relative; 
+    /* position: relative;  */
     background-color: transparent; 
   }
   .wide-navbar .container,
@@ -189,7 +203,6 @@
 }
 
 @media (max-width: 500px) {
-  .heroSection #mainNav { top: 3rem; }
   .wide-navbar {
     width: 100%;
     padding: 0 10px;
@@ -230,7 +243,4 @@
     width: 80%;
     padding: 0 15px;
   }
-}
-@media (width: 412px) {
-  .heroSection #mainNav { top: 8rem; }
 }

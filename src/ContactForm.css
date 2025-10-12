@@ -125,6 +125,8 @@
 html[dir="rtl"] .formSec,
 .submitBtn {
   font-family: "IBM Plex Sans Arabic";
+  /* text-align: center; */
+  width: auto;
 }
 
 html[dir="rtl"] #fname,

@@ -34,6 +34,7 @@
   display: flex;
   flex-direction: column;
   height: 80%;
+  width: 100%;
 }
 #serviceCard h5 {
   font-family: "Inter";
@@ -52,7 +53,6 @@ html[dir="rtl"] #serviceCard h5 {
   font-style: normal;
   font-weight: 600;
   font-size: 32px;
-  text-align: center;
   color: #f7f2ee;
   flex: none;
   order: 0;
@@ -94,7 +94,16 @@ html[dir="rtl"] #serviceCard p,
 #serviceCard a {
   font-family: "IBM Plex Sans Arabic";
 }
-
+html[dir="rtl"] #serviceCard p ,
+html[dir="rtl"] #serviceCard h5,
+html[dir="rtl"] #serviceCard a {
+  align-self: right;
+} 
+#serviceCard p ,
+#serviceCard h5,
+#serviceCard a {
+  align-self: left;
+} 
 @media (max-width: 1200px) {
   #serviceCard {
     margin-left: 60px;

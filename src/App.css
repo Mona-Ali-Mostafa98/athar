@@ -179,6 +179,19 @@ ul li .nav-link:hover {
   .navbar-wrapper .nav-link:hover {
     transform: scale(1.1);
   }
+  #mainNav {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: #3d4435;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  #mainNav .navbar-brand {
+    margin-top: 0 !important; 
+  }
 }
 
 @media (min-width: 992px) {

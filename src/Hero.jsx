@@ -8,8 +8,8 @@ function Hero() {
   return (
     <div className="heroSection">
       <Navbar />
-      <div className="container d-flex align-items-center justify-content-center min-vh-100">
-        <div className="heroCard text-center text-white">
+      <div className="container d-flex justify-content-center" id="hero">
+        <div className="heroCard text-center text-white align-content-center">
           <h2 className="w-75 mx-auto">{t("hero.title")}</h2>
           <h2 className="mb-4 w-75 mx-auto">{t("hero.subtitle")}</h2>
           <Link to={"/services"} className="btn text-decoration-none">

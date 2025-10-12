@@ -81,6 +81,6 @@ html[dir="rtl"] .sectionTitle h2 {
     flex-direction: column;
     align-items: center;
     margin: 0 auto;
-    width: 100vw;
+    /* width: 100vw; */
   }
 }

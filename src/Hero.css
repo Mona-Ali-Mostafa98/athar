@@ -16,7 +16,9 @@
   background-repeat: no-repeat;
   position: relative;
 }
-
+.heroSection #hero{
+  min-height: 95vh;
+}
 .heroCard h2 {
   width: min(890px, 75vw);
   font-weight: 600;

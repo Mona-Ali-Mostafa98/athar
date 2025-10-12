@@ -1,6 +1,6 @@
 import Logo from "./assets/logo.svg";
 import { NavLink } from "react-router-dom";
-import globe from "./assets/icon-global.svg";
+// import globe from "./assets/icon-global.svg";
 import LanguageSwitcher from "./components/languageSwitcher/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import "./Nav.css";
@@ -40,7 +40,7 @@ function Nav() {
   return (
     <nav
       ref={navRef}
-      className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container"
+      className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-light container" id="subNav"
     >
       <div className="d-flex justify-content-evenly align-items-center w-100 container gap-5">
         <NavLink className="navbar-brand flex-shrink-0" to="/">
@@ -109,7 +109,7 @@ function Nav() {
           </ul>
           <div className="d-flex flex-row align-items-center gap-1 flex-shrink-0">
             <LanguageSwitcher />
-            <img src={globe} alt="globe" />
+            {/* <img src={globe} alt="globe" /> */}
             {location.pathname !== "/booking" && (
               <NavLink to="/booking" className="btn " id="bookBtn">
                 {t("navbar.button")}
