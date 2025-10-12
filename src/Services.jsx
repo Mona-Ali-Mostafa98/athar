@@ -11,7 +11,7 @@ function Services() {
   return (
     <div className="services">
       <Nav />
-      <div className="ourServices mt-5">
+      <div className="ourServices">
         <div className="innerContainer">
           <div className="titleContainer w-100 d-flex justify-content-center align-items-center ">
             <h2 className="text-center">{t("services.title")}</h2>

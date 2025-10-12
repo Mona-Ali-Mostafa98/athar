@@ -1,16 +1,32 @@
 import Logo from "./assets/logo.svg";
+import Logowh from "./assets/logo-wh.svg";
 import { NavLink } from "react-router-dom";
 // import globe from "./assets/icon-global.svg";
 import LanguageSwitcher from "./components/languageSwitcher/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import "./Nav.css";
 import { useLocation } from "react-router-dom";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef,useState } from "react";
 
 function Nav() {
   const { t } = useTranslation();
   const location = useLocation();
   const navRef = useRef(null);
+  const [isMobileView, setIsMobileView] = useState(window.innerWidth < 992);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobileView(window.innerWidth < 992);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  const currentLogo = isMobileView ? Logowh : Logo;
 
   useEffect(() => {
     function handleClickOutside(event) {
@@ -40,11 +56,11 @@ function Nav() {
   return (
     <nav
       ref={navRef}
-      className="navbar-wrapper navbar navbar-expand-lg wide-navbar navbar-light container" id="subNav"
+      className="navbar-wrapper navbar navbar-expand-lg wide-navbar navbar-dark container" id="subNav"
     >
       <div className="d-flex justify-content-evenly align-items-center w-100 container gap-5">
         <NavLink className="navbar-brand flex-shrink-0" to="/">
-          <img src={Logo} />
+          <img src={currentLogo} />
         </NavLink>
         <button
           className="navbar-toggler d-lg-none"

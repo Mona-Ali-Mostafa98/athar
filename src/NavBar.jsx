@@ -45,7 +45,7 @@ function NavBar() {
           <img src={NavLogo} />
         </NavLink>
         <button
-          className="navbar-toggler d-lg-none ms-5"
+          className="navbar-toggler d-lg-none"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
