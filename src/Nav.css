@@ -2,14 +2,15 @@
   .navbar-overlay .nav-link {
     color: #fff !important;
   }
-  #mainNav{
-    padding-top: 3rem !important;
+  #mainNav,#subNav{
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
   }
   #mainNav .d-flex{
   padding-inline: 8vw;
   }
   #navbarNav {
-    top: 108px;
+    top: 80px;
   }
   .navbar-toggler {
     border: none !important;

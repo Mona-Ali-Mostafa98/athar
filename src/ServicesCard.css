@@ -127,6 +127,9 @@ html[dir="rtl"] #serviceCard a {
   #serviceCard .servicescardtext .btn{
     align-self: center;
   }
+  #serviceCard img{
+    height:180px;
+  }
 }
 
 @media (max-width: 500px) {

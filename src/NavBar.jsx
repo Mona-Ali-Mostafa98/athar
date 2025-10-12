@@ -37,7 +37,7 @@ function NavBar() {
   return (
     <nav
       ref={navRef}
-      className="navbar-wrapper navbar navbar-expand-lg pt-5 wide-navbar navbar-dark container "
+      className="navbar-wrapper navbar navbar-expand-lg wide-navbar navbar-dark container "
       id="mainNav"
     >
       <div className="d-flex justify-content-evenly align-items-center w-100 gap-5">
