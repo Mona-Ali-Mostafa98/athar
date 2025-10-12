@@ -8,7 +8,7 @@ function AboutUs() {
   return (
     <div className="aboutus">
       <Nav />
-      <div>
+      <div className="max-width-container">
         <div
           id="firstSec"
           className="d-flex flex-column align-items-center gap-3 text-center mt-5 pt-5"

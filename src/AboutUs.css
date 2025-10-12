@@ -9,7 +9,7 @@
 
   background: url(./assets/aboutus.jpg);
   background-repeat: no-repeat;
-  background-position-y: calc(-600px);
+  background-position: bottom;
   background-size: 100%;
   border-radius: 32px;
   flex: none;
