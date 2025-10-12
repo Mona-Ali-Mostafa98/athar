@@ -78,7 +78,12 @@ ul li .nav-link:hover {
     width: 400px;
   }
 } */
-
+.max-width-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
 @media (min-width: 992px) {
   .wide-navbar .container,
   .navbar-wrapper .container,
@@ -253,4 +258,10 @@ footer .container .row p {
 
 .contact {
   background-color: #f7f2ee;
+}
+
+@media (max-width: 768px) {
+  .max-width-container {
+    padding: 0 15px;
+  }
 }

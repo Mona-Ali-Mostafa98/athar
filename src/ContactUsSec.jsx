@@ -11,7 +11,7 @@ function ContactUsSec() {
   const email = "customerservice@aatharr.com";
   return (
     <section className="ContactUsSec py-5 ">
-      <div className="innerContact">
+      <div className="max-width-container">
         <div className="row g-4 align-items-center justify-content-between">
           <div className=" col-lg-6 col-xl-6 col-xxl-6 ">
             <div className="infoSec">

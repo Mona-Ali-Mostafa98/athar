@@ -9,7 +9,7 @@ function ServicesSec() {
   const { t } = useTranslation();
   return (
     <div className="ourServices">
-      <div className="innerContainer">
+      <div className="max-width-container">
         <div className="titleContainer ">
           <h2>{t("services.title")}</h2>
         </div>

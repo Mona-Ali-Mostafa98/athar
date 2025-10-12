@@ -5,18 +5,18 @@
 .ContactUsSec {
   width: 100%;
   min-height: auto;
-  padding: 56px 80px;
+  padding: 56px 0px;
   background: #f7f2ee;
   overflow-x: hidden;
 }
 
-.innerContact {
+.ContactUsSec>.max-width-container {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 0 20px;
+  /* padding: 0 20px; */
   width: 100%;
-  max-width: 1480px;
+  /* max-width: 1480px; */
   margin: 0 auto;
   min-height: 500px;
 }
@@ -36,7 +36,7 @@
   font-family: "Inter";
   font-style: normal;
   font-weight: 600;
-  font-size: 40px;
+  font-size: 56px;
   line-height: 48px;
   color: #0d0e0b;
   flex: none;

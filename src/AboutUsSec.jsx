@@ -6,7 +6,7 @@ function AboutUsSec() {
 
   return (
     <section className="aboutSection py-5 ">
-      <div className="about-inner">
+      <div className="max-width-container">
         <div className="row align-items-center" id="aboutContainer">
           <div className="col-lg-6 mb-4 mb-lg-0  " id="cardContainer">
             <h2 className="fw-bold mb-1">{t("about.title")}</h2>

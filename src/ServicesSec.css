@@ -2,12 +2,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 56px 80px;
+  padding: 56px 0px;
   gap: 16px;
   background: #3d4435;
   flex: none;
   order: 2;
   flex-grow: 0;
+}
+
+.innerContainer {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .titleContainer h2 {
@@ -38,10 +44,7 @@ html[dir="rtl"] .titleContainer h2 {
   align-self: stretch;
   flex-grow: 0;
 }
-html[dir="rtl"] .ourServices .innerContainer {
-  width: 80vw;
-  margin-right: -100px;
-}
+
 
 @media (max-width: 1200px) {
   .titleContainer {
@@ -51,9 +54,7 @@ html[dir="rtl"] .ourServices .innerContainer {
     width: auto;
     text-align: center;
   }
-  html[dir="rtl"] .ourServices .innerContainer {
-    margin-right: 0;
-  }
+
 }
 
 @media (max-width: 768px) {

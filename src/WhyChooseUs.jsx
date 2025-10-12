@@ -6,7 +6,7 @@ function WhyChooseUs() {
   const { t } = useTranslation();
   return (
     <div className="whyChooseUs">
-      <div className="elements mx-4">
+      <div className="max-width-container">
         <div className="sectionTitle">
           <h2>{t("choose.title")}</h2>
         </div>

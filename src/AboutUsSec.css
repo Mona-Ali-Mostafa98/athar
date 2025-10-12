@@ -1,15 +1,8 @@
 .aboutSection {
-  padding: 15px;
+  padding: 56px 0;
   background-color: #f7f2ee;
 }
-html[dir="rtl"] .aboutSection .about-inner {
-  margin-right: 80px;
-}
-@media (max-width: 991px) {
-  html[dir="rtl"] .aboutSection .about-inner {
-    margin-right: 0;
-  }
-}
+
 #cardContainer {
   display: flex;
   flex-direction: column;
@@ -17,7 +10,7 @@ html[dir="rtl"] .aboutSection .about-inner {
   align-items: flex-start;
 
   margin: 0 auto;
-  width: 43vw;
+  /* width: 43vw; */
 
   flex: none;
   order: 0;
