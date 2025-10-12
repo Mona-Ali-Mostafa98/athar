@@ -146,11 +146,11 @@ function FormPage() {
     }
   };
 
-  return (
+  return (<div id="BookingForm">
+        <Nav />
     <div id="booking">
       <div className="container ">
-        <Nav />
-        <div className="row align-items-center mt-5">
+        <div className="row align-items-center py-5">
           <div className="col-md-6">
             <form onSubmit={handleSubmit} className="row g-3" noValidate>
               <div className="col-md-6 col-6">
@@ -387,6 +387,7 @@ function FormPage() {
           }}
         />
       </div>
+    </div>
     </div>
   );
 }
