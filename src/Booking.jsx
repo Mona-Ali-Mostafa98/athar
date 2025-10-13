@@ -44,7 +44,11 @@ function LocationPicker({ show, onClose, onSelect }) {
         <div className="modal-content text-center my-5 bg-white">
           <div className="modal-header">
             <h5>{t("booking.Select Location")}</h5>
-            <button type="button" className="btn-close" onClick={onClose}></button>
+            <button
+              type="button"
+              className="btn-close"
+              onClick={onClose}
+            ></button>
           </div>
           <div className="modal-body" style={{ height: 400 }}>
             <MapContainer
@@ -52,9 +56,7 @@ function LocationPicker({ show, onClose, onSelect }) {
               zoom={13}
               style={{ height: "100%", width: "100%" }}
             >
-              <TileLayer
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
+              <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
               <LocationMarker />
             </MapContainer>
           </div>
@@ -77,6 +79,7 @@ function LocationPicker({ show, onClose, onSelect }) {
 
 function FormPage() {
   const [showModal, setShowModal] = useState(false);
+
   const [formData, setFormData] = useState({
     fname: "",
     lname: "",
@@ -84,7 +87,11 @@ function FormPage() {
     phone: "",
     email: "",
     address: "",
+    lat: "",
+    lng: "",
+    GoogleMapsLink: "",
   });
+
   const [errors, setErrors] = useState({});
   const [isEditMode, setIsEditMode] = useState(false);
   const [showMap, setShowMap] = useState(false);
@@ -146,248 +153,260 @@ function FormPage() {
     }
   };
 
-  return (<div id="BookingForm">
-        <Nav />
-    <div id="booking">
-      <div className="container ">
-        <div className="row align-items-center py-5">
-          <div className="col-md-6">
-            <form onSubmit={handleSubmit} className="row g-3" noValidate>
-              <div className="col-md-6 col-6">
-                <label className="form-label">
-                  {t("booking.fname")}{" "}
-                  <span className="booking-required-text">
-                    {t("booking.required")}
-                  </span>
-                </label>
-                <input
-                  className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
-                    errors.fname ? " is-invalid" : ""
-                  }`}
-                  type="text"
-                  required
-                  placeholder={t("booking.phfname")}
-                  name="fname"
-                  value={formData.fname}
-                  onChange={handleChange}
-                />
-                {errors.fname && (
-                  <div className="invalid-feedback d-block">{errors.fname}</div>
-                )}
-              </div>
-
-              <div className="col-md-6 col-6">
-                <label className="form-label">
-                  {t("booking.lname")}{" "}
-                  <span className="booking-required-text">
-                    {t("booking.required")}
-                  </span>
-                </label>
-                <input
-                  className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
-                    errors.lname ? " is-invalid" : ""
-                  }`}
-                  type="text"
-                  required
-                  placeholder={t("booking.phlname")}
-                  name="lname"
-                  value={formData.lname}
-                  onChange={handleChange}
-                />
-                {errors.lname && (
-                  <div className="invalid-feedback d-block">{errors.lname}</div>
-                )}
-              </div>
-
-              <div className="col-md-6 col-6">
-                <label className="form-label">{t("booking.countrycode")}</label>
-                <select
-                  className={`form-select form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
-                    errors.country ? " is-invalid" : ""
-                  }`}
-                  value={value}
-                  name="country"
-                  onChange={changeHandler}
-                >
-                  <option value="">{t("booking.phcountrycode")}</option>
-                  {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                {errors.country && (
-                  <div className="invalid-feedback d-block">{errors.country}</div>
-                )}
-              </div>
-
-              <div className="col-md-6 col-6">
-                <label className="form-label">
-                  {t("booking.phone")}{" "}
-                  <span className="booking-required-text">
-                    {t("booking.required")}
-                  </span>
-                </label>
-                <input
-                  className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
-                    errors.phone ? " is-invalid" : ""
-                  }`}
-                  type="tel"
-                  value={formData.phone}
-                  placeholder={t("booking.phphone")}
-                  required
-                  onChange={handleChange}
-                  name="phone"
-                />
-                {errors.phone && (
-                  <div className="invalid-feedback d-block">{errors.phone}</div>
-                )}
-              </div>
-
-              <div className="col-12">
-                <label className="form-label">{t("booking.email")}</label>
-                <input
-                  className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
-                    errors.email ? " is-invalid" : ""
-                  }`}
-                  type="email"
-                  placeholder={t("booking.phemail")}
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                />
-                {errors.email && (
-                  <div className="invalid-feedback d-block">{errors.email}</div>
-                )}
-              </div>
-
-              <div className="col-12">
-                <label className="form-label">
-                  {t("booking.address")}{" "}
-                  <span className="booking-required-text">
-                    {t("booking.required")}
-                  </span>
-                </label>
-                <input
-                  className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
-                    errors.address ? " is-invalid" : ""
-                  }`}
-                  type="text"
-                  required
-                  placeholder={t("booking.phaddress")}
-                  name="address"
-                  value={formData.address}
-                  onChange={handleChange}
-                  onClick={() => setShowMap(true)}
-                  readOnly
-                />
-                {errors.address && (
-                  <div className="invalid-feedback d-block">{errors.address}</div>
-                )}
-              </div>
-
-              <div className="col-md-4 col-12">
-                <button
-                  type="submit"
-                  className="d-flex flex-row justify-content-center align-items-center py-2 px-4 gap-2 rounded-4 custom-btn"
-                  id="subBtn"
-                >
-                  {t("booking.button")}
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <div className="col-md-6 text-center mt-4 mt-md-0">
-            <img
-              src={bookingimg}
-              alt="Booking Illustration"
-              className="img-fluid"
-            />
-          </div>
-        </div>
-        {showModal && (
-          <div className="modal fade show d-block " tabIndex="-1">
-            <div className="modal-dialog modal-dialog-centered bg-transparent">
-              <div className="modal-content text-center my-5 py-5 bg-white">
-                <div>
-                  <img src={verify} />
+  return (
+    <div id="BookingForm">
+      <Nav />
+      <div id="booking">
+        <div className="container ">
+          <div className="row align-items-center py-5">
+            <div className="col-md-6">
+              <form onSubmit={handleSubmit} className="row g-3" noValidate>
+                <div className="col-md-6 col-6">
+                  <label className="form-label">
+                    {t("booking.fname")}{" "}
+                    <span className="booking-required-text">
+                      {t("booking.required")}
+                    </span>
+                  </label>
+                  <input
+                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                      errors.fname ? " is-invalid" : ""
+                    }`}
+                    type="text"
+                    required
+                    placeholder={t("booking.phfname")}
+                    name="fname"
+                    value={formData.fname}
+                    onChange={handleChange}
+                  />
+                  {errors.fname && (
+                    <div className="invalid-feedback d-block">
+                      {errors.fname}
+                    </div>
+                  )}
                 </div>
-                <h2 className="my-3">{t("popup.title")}</h2>
-                <p className="mx-3">{t("popup.para")}</p>
-                <div className="d-flex justify-content-center gap-3">
-                  <button
-                    className="btn btn-outline-dark"
-                    onClick={() => {
-                      // Hide modal, enable edit mode
-                      setShowModal(false);
-                      setIsEditMode(true);
-                    }}
-                    id="editBtn"
-                  >
-                    {t("popup.editbtn")}
-                  </button>
-                  <button
-  className="btn btn-outline-dark d-flex flex-row justify-content-center align-items-center px-3 py-2 gap-2 rounded-4"
-  id="goHomeBtn"
-  onClick={() => {
-    setShowModal(false);
-    setFormData({
-      fname: "",
-      lname: "",
-      country: "",
-      phone: "",
-      email: "",
-      address: "",
-    });
-    setValue("");
-    setIsEditMode(false);
-    document.querySelector("form").reset();
-    navigate("/"); // 👈 Redirect to Home page
-  }}
->
-  {t("popup.confirmbtn")}
-</button>
 
+                <div className="col-md-6 col-6">
+                  <label className="form-label">
+                    {t("booking.lname")}{" "}
+                    <span className="booking-required-text">
+                      {t("booking.required")}
+                    </span>
+                  </label>
+                  <input
+                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                      errors.lname ? " is-invalid" : ""
+                    }`}
+                    type="text"
+                    required
+                    placeholder={t("booking.phlname")}
+                    name="lname"
+                    value={formData.lname}
+                    onChange={handleChange}
+                  />
+                  {errors.lname && (
+                    <div className="invalid-feedback d-block">
+                      {errors.lname}
+                    </div>
+                  )}
+                </div>
+
+                <div className="col-md-6 col-6">
+                  <label className="form-label">
+                    {t("booking.countrycode")}
+                  </label>
+                  <select
+                    className={`form-select form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                      errors.country ? " is-invalid" : ""
+                    }`}
+                    value={value}
+                    name="country"
+                    onChange={changeHandler}
+                  >
+                    <option value="">{t("booking.phcountrycode")}</option>
+                    {options.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.country && (
+                    <div className="invalid-feedback d-block">
+                      {errors.country}
+                    </div>
+                  )}
+                </div>
+
+                <div className="col-md-6 col-6">
+                  <label className="form-label">
+                    {t("booking.phone")}{" "}
+                    <span className="booking-required-text">
+                      {t("booking.required")}
+                    </span>
+                  </label>
+                  <input
+                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                      errors.phone ? " is-invalid" : ""
+                    }`}
+                    type="tel"
+                    value={formData.phone}
+                    placeholder={t("booking.phphone")}
+                    required
+                    onChange={handleChange}
+                    name="phone"
+                  />
+                  {errors.phone && (
+                    <div className="invalid-feedback d-block">
+                      {errors.phone}
+                    </div>
+                  )}
+                </div>
+
+                <div className="col-12">
+                  <label className="form-label">{t("booking.email")}</label>
+                  <input
+                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                      errors.email ? " is-invalid" : ""
+                    }`}
+                    type="email"
+                    placeholder={t("booking.phemail")}
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
+                  {errors.email && (
+                    <div className="invalid-feedback d-block">
+                      {errors.email}
+                    </div>
+                  )}
+                </div>
+
+                <div className="col-12">
+                  <label className="form-label">
+                    {t("booking.address")}{" "}
+                    <span className="booking-required-text">
+                      {t("booking.required")}
+                    </span>
+                  </label>
+                  <input
+                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                      errors.address ? " is-invalid" : ""
+                    }`}
+                    type="text"
+                    required
+                    placeholder={t("booking.phaddress")}
+                    name="address"
+                    value={formData.address}
+                    onChange={handleChange}
+                    onClick={() => setShowMap(true)}
+                    readOnly
+                  />
+                  {errors.address && (
+                    <div className="invalid-feedback d-block">
+                      {errors.address}
+                    </div>
+                  )}
+                </div>
+
+                <div className="col-md-4 col-12">
+                  <button
+                    type="submit"
+                    className="d-flex flex-row justify-content-center align-items-center py-2 px-4 gap-2 rounded-4 custom-btn"
+                    id="subBtn"
+                  >
+                    {t("booking.button")}
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div className="col-md-6 text-center mt-4 mt-md-0">
+              <img
+                src={bookingimg}
+                alt="Booking Illustration"
+                className="img-fluid"
+              />
+            </div>
+          </div>
+          {showModal && (
+            <div className="modal fade show d-block " tabIndex="-1">
+              <div className="modal-dialog modal-dialog-centered bg-transparent">
+                <div className="modal-content text-center my-5 py-5 bg-white">
+                  <div>
+                    <img src={verify} />
+                  </div>
+                  <h2 className="my-3">{t("popup.title")}</h2>
+                  <p className="mx-3">{t("popup.para")}</p>
+                  <div className="d-flex justify-content-center gap-3">
+                    <button
+                      className="btn btn-outline-dark"
+                      onClick={() => {
+                        // Hide modal, enable edit mode
+                        setShowModal(false);
+                        setIsEditMode(true);
+                      }}
+                      id="editBtn"
+                    >
+                      {t("popup.editbtn")}
+                    </button>
+                    <button
+                      className="btn btn-outline-dark d-flex flex-row justify-content-center align-items-center px-3 py-2 gap-2 rounded-4"
+                      id="goHomeBtn"
+                      onClick={() => {
+                        setShowModal(false);
+                        setFormData({
+                          fname: "",
+                          lname: "",
+                          country: "",
+                          phone: "",
+                          email: "",
+                          address: "",
+                        });
+                        setValue("");
+                        setIsEditMode(false);
+                        document.querySelector("form").reset();
+                        navigate("/"); // 👈 Redirect to Home page
+                      }}
+                    >
+                      {t("popup.confirmbtn")}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        )}
-        <LocationPicker
-          show={showMap}
-          onClose={() => setShowMap(false)}
-          onSelect={async (position) => {
-            const [lat, lng] = position;
-            try {
-              const response = await fetch(
-                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`
-              );
-              const data = await response.json();
-              const city =
-                data.address.city ||
-                data.address.town ||
-                data.address.village ||
-                data.address.hamlet ||
-                data.address.state ||
-                data.display_name ||
-                `Lat: ${lat}, Lng: ${lng}`;
-              setFormData((prev) => ({
-                ...prev,
-                address: city,
-                GoogleMapsLink: `https://maps.google.com/?q=${lat},${lng}`,
-              }));
-            } catch (err) {
-              setFormData((prev) => ({
-                ...prev,
-                address: `Lat: ${lat}, Lng: ${lng}`,
-                GoogleMapsLink: `https://maps.google.com/?q=${lat},${lng}`,
-              }));
-            }
-          }}
-        />
+          )}
+          <LocationPicker
+            show={showMap}
+            onClose={() => setShowMap(false)}
+            onSelect={async (position) => {
+              const [lat, lng] = position;
+              try {
+                const response = await fetch(
+                  `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`
+                );
+                const data = await response.json();
+                const formattedAddress =
+                  data.display_name || `Lat: ${lat}, Lng: ${lng}`;
+                setFormData((prev) => ({
+                  ...prev,
+                  address: formattedAddress,
+                  lat,
+                  lng,
+                  GoogleMapsLink: `https://maps.google.com/?q=${lat},${lng}`,
+                }));
+              } catch (err) {
+                setFormData((prev) => ({
+                  ...prev,
+                  address: `Lat: ${lat}, Lng: ${lng}`,
+                  lat,
+                  lng,
+                  GoogleMapsLink: `https://maps.google.com/?q=${lat},${lng}`,
+                }));
+              }
+            }}
+          />
+        </div>
       </div>
-    </div>
     </div>
   );
 }

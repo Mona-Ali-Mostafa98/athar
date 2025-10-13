@@ -3,233 +3,319 @@ import countryList from "react-select-country-list";
 import "./ContactForm.css";
 import { useTranslation } from "react-i18next";
 import API_URL from "./config";
+import verify from "./assets/verify.svg";
+import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import { useNavigate } from "react-router-dom";
 
+// ✅ Fix leaflet default marker icons
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon-2x.png",
+  iconUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png",
+});
+
+// ======================
+// 📍 Location Picker Modal
+// ======================
+function LocationPicker({ show, onClose, onSelect }) {
+  const [position, setPosition] = useState([24.7136, 46.6753]);
+  const { t } = useTranslation();
+
+  function LocationMarker() {
+    useMapEvents({
+      click(e) {
+        setPosition([e.latlng.lat, e.latlng.lng]);
+      },
+    });
+    return <Marker position={position} />;
+  }
+
+  if (!show) return null;
+
+  return (
+    <div className="modal fade show d-block" tabIndex="-1" style={{ background: "rgba(0,0,0,0.7)" }}>
+      <div className="modal-dialog modal-lg modal-dialog-centered bg-transparent">
+        <div className="modal-content text-center my-5 bg-white">
+          <div className="modal-header">
+            <h5>{t("contactus.Select Location")}</h5>
+            <button type="button" className="btn-close" onClick={onClose}></button>
+          </div>
+          <div className="modal-body" style={{ height: 400 }}>
+            <MapContainer center={position} zoom={13} style={{ height: "100%", width: "100%" }}>
+              <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+              <LocationMarker />
+            </MapContainer>
+          </div>
+          <div className="modal-footer">
+            <button
+              className="btn btn-primary"
+              onClick={() => {
+                onSelect(position);
+                onClose();
+              }}
+            >
+              {t("contactus.Select This Location")}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ======================
+// ✉️ Contact Form Component
+// ======================
 function ContactForm() {
   const { t } = useTranslation();
-  const [form, setForm] = useState({
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
     fname: "",
     lname: "",
-    countrycode: "Saudi Arabia",
+    country: "",
     phone: "",
     email: "",
     address: "",
+    lat: "",
+    lng: "",
     message: "",
   });
+
   const [errors, setErrors] = useState({});
-  const [showPopup, setShowPopup] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [showMap, setShowMap] = useState(false);
 
   const options = useMemo(() => countryList().getData(), []);
 
-  // Unified change handler for all fields
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
-
-  // Validation rules
   const validate = () => {
     const newErrors = {};
-    if (!form.fname) newErrors.fname = "First name is required";
-    else if (!/^[A-Za-z\u0600-\u06FF\s]+$/.test(form.fname))
-      newErrors.fname = "First name must be letters only";
-    if (!form.lname) newErrors.lname = "Last name is required";
-    else if (!/^[A-Za-z\u0600-\u06FF\s]+$/.test(form.lname))
-      newErrors.lname = "Last name must be letters only";
-    if (!form.phone) newErrors.phone = "Phone is required";
-    else if (!/^[0-9]{7,}$/.test(form.phone))
-      newErrors.phone = "Phone must be at least 7 digits";
-    if (!form.email) newErrors.email = "Email is required";
-    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email))
-      newErrors.email = "Invalid email address";
-    if (!form.address) newErrors.address = "Address is required";
-    if (!form.message) newErrors.message = "Message is required";
+    if (!formData.fname) newErrors.fname = "First name is required";
+    if (!formData.lname) newErrors.lname = "Last name is required";
+    if (!formData.country) newErrors.country = "Country is required";
+    if (!formData.phone) newErrors.phone = "Phone is required";
+    if (!/^[0-9]{7,}$/.test(formData.phone)) newErrors.phone = "Invalid phone number";
+    if (!formData.email) newErrors.email = "Email is required";
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email))
+      newErrors.email = "Invalid email format";
+    if (!formData.address) newErrors.address = "Address is required";
+    if (!formData.message) newErrors.message = "Message is required";
     return newErrors;
   };
+
+  const handleChange = (e) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length === 0) {
-      // Send data to backend
-      try {
-        const response = await fetch(`${API_URL}/contact`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(form),
-        });
-        if (response.ok) {
-          setShowPopup(true);
-        } else {
-          alert("Failed to submit. Please try again.");
-        }
-      } catch (error) {
-        alert("Server error. Please try again.");
-      }
+    if (Object.keys(validationErrors).length > 0) return;
+
+    try {
+      const res = await fetch(`${API_URL}/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) throw new Error("Failed to submit contact form");
+
+      setShowModal(true);
+      setFormData({
+        fname: "",
+        lname: "",
+        country: "",
+        phone: "",
+        email: "",
+        address: "",
+        lat: "",
+        lng: "",
+        message: "",
+      });
+      setErrors({});
+    } catch (err) {
+      console.error("Error:", err);
+      alert("Error submitting the form. Please try again.");
     }
   };
 
   const handleSubmitok = () => {
-    setShowPopup(false);
-    setForm({
-      fname: "",
-      lname: "",
-      countrycode: "Saudi Arabia",
-      phone: "",
-      email: "",
-      address: "",
-      message: "",
-    });
-    setErrors({});
+    setShowModal(false);
+    // navigate("/");
   };
 
   return (
-    <div className="formSec ">
-      <form className="row g-3" onSubmit={handleSubmit} noValidate>
+    <div className="formSec">
+      <form onSubmit={handleSubmit} className="row g-3" noValidate>
         <div className="col-sm-12 col-md-6">
-          <label htmlFor="fname" className="form-label">
-            {t("contactus.fname")} <span className="text-danger">*</span>
-          </label>
+          <label className="form-label">{t("contactus.fname")}</label>
           <input
             type="text"
             className={`form-control${errors.fname ? " is-invalid" : ""}`}
             id="fname"
             name="fname"
-            value={form.fname}
+            value={formData.fname}
             onChange={handleChange}
             placeholder={t("contactus.phfname")}
             required
           />
-          {errors.fname && (
-            <div className="invalid-feedback">{errors.fname}</div>
-          )}
+          {errors.fname && <div className="invalid-feedback d-block">{errors.fname}</div>}
         </div>
+
         <div className="col-sm-12 col-md-6">
-          <label htmlFor="lname" className="form-label">
-            {t("contactus.lname")} <span className="text-danger">*</span>
-          </label>
+          <label className="form-label">{t("contactus.lname")}</label>
           <input
             type="text"
             className={`form-control${errors.lname ? " is-invalid" : ""}`}
             id="lname"
             name="lname"
-            value={form.lname}
+            value={formData.lname}
             onChange={handleChange}
-            required
             placeholder={t("contactus.phlname")}
+            required
           />
-          {errors.lname && (
-            <div className="invalid-feedback">{errors.lname}</div>
-          )}
+          {errors.lname && <div className="invalid-feedback d-block">{errors.lname}</div>}
         </div>
+
         <div className="col-sm-12 col-md-6">
-          <label htmlFor="countrycode" className="form-label">
-            {t("contactus.countrycode")}
-          </label>
+          <label className="form-label">{t("contactus.countrycode")}</label>
           <select
-            className="form-select"
-            name="countrycode"
-            value={form.countrycode}
-            onChange={handleChange}
+            className={`form-select ${errors.country ? "is-invalid" : ""}`}
+            name="country"
             id="countrycode"
+            value={formData.country}
+            onChange={handleChange}
           >
             <option value="">{t("booking.phcountrycode")}</option>
-            {options.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
+            {options.map((opt) => (
+              <option key={opt.value} value={opt.label}>
+                {opt.label}
               </option>
             ))}
           </select>
+          {errors.country && <div className="invalid-feedback d-block">{errors.country}</div>}
         </div>
+
         <div className="col-sm-12 col-md-6">
-          <label htmlFor="phone" className="form-label">
-            {t("contactus.phone")} <span className="text-danger">*</span>
-          </label>
+          <label className="form-label">{t("contactus.phone")}</label>
           <input
-            type="text"
+            type="tel"
             className={`form-control${errors.phone ? " is-invalid" : ""}`}
             id="phone"
             name="phone"
-            value={form.phone}
+            value={formData.phone}
             onChange={handleChange}
-            required
             placeholder={t("contactus.phphone")}
+            required
           />
-          {errors.phone && (
-            <div className="invalid-feedback">{errors.phone}</div>
-          )}
+          {errors.phone && <div className="invalid-feedback d-block">{errors.phone}</div>}
         </div>
+
         <div className="col-12">
-          <label htmlFor="email" className="form-label">
-            {t("contactus.email")} <span className="text-danger">*</span>
-          </label>
+          <label className="form-label">{t("contactus.email")}</label>
           <input
             type="email"
             className={`form-control${errors.email ? " is-invalid" : ""}`}
             id="email"
             name="email"
-            value={form.email}
+            value={formData.email}
             onChange={handleChange}
             placeholder={t("contactus.phemail")}
             required
           />
-          {errors.email && (
-            <div className="invalid-feedback">{errors.email}</div>
-          )}
+          {errors.email && <div className="invalid-feedback d-block">{errors.email}</div>}
         </div>
+
         <div className="col-12">
-          <label htmlFor="address" className="form-label">
-            {t("contactus.address")} <span className="text-danger">*</span>
-          </label>
+          <label className="form-label">{t("contactus.address")}</label>
           <input
             type="text"
-            className={`form-control${errors.address ? " is-invalid" : ""}`}
+            className={`form-control ${errors.address ? "is-invalid" : ""}`}
             id="address"
             name="address"
-            value={form.address}
-            onChange={handleChange}
+            value={formData.address}
+            onClick={() => setShowMap(true)}
+            readOnly
             placeholder={t("contactus.phaddress")}
             required
           />
-          {errors.address && (
-            <div className="invalid-feedback">{errors.address}</div>
-          )}
+          {errors.address && <div className="invalid-feedback d-block">{errors.address}</div>}
         </div>
+
         <div className="col-12">
           <label htmlFor="message" className="form-label">
             {t("contactus.message")} <span className="text-danger">*</span>
           </label>
           <textarea
+            id="message"
             name="message"
             rows="8"
-            cols="100"
-            id="message"
             className={`form-control${errors.message ? " is-invalid" : ""}`}
-            value={form.message}
+            value={formData.message}
             onChange={handleChange}
+            placeholder="Write your message..."
             required
-          ></textarea>
-          {errors.message && (
-            <div className="invalid-feedback">{errors.message}</div>
-          )}
+          />
+          {errors.message && <div className="invalid-feedback d-block">{errors.message}</div>}
         </div>
-        <div className="col-12">
-          <button type="submit" className="submitBtn">
-            {t("contactus.link")}
+
+        <div className="col-md-4">
+          <button type="submit" className="btn btn-dark rounded-4 px-4 py-2" id="subBtn">
+            {t("contactus.button")}
           </button>
         </div>
       </form>
-      {showPopup && (
-        <div className="popup-overlay">
-          <div className="popup-content">
-            <h4>{t("contactpopup.title")}</h4>
-            <p>{t("contactpopup.desc")}</p>
-            <button className="btn btn-dark" onClick={handleSubmitok}>
-              {t("contactpopup.link")}
-            </button>
+
+      {showModal && (
+        <div className="modal fade show d-block" tabIndex="-1">
+          <div className="modal-dialog modal-dialog-centered bg-transparent">
+            <div className="modal-content text-center my-5 py-5 bg-white">
+              <div>
+                <img src={verify} alt="Verified" />
+              </div>
+              <h2 className="my-3">{t("popup.title")}</h2>
+              <p className="mx-3">{t("popup.para")}</p>
+              <div className="d-flex justify-content-center gap-3">
+                <button className="btn btn-outline-dark" onClick={handleSubmitok}>
+                  {t("popup.confirmbtn")}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
+
+      <LocationPicker
+        show={showMap}
+        onClose={() => setShowMap(false)}
+        onSelect={async (position) => {
+          const [lat, lng] = position;
+          try {
+            const response = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`
+            );
+            const data = await response.json();
+            const formattedAddress = data.display_name || `Lat: ${lat}, Lng: ${lng}`;
+            setFormData((prev) => ({
+              ...prev,
+              address: formattedAddress,
+              lat,
+              lng,
+            }));
+          } catch {
+            setFormData((prev) => ({
+              ...prev,
+              address: `Lat: ${lat}, Lng: ${lng}`,
+              lat,
+              lng,
+            }));
+          }
+        }}
+      />
     </div>
   );
 }
