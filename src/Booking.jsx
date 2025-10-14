@@ -9,7 +9,7 @@ import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import API_URL from "./config";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 // Fix marker icon issue for leaflet
 delete L.Icon.Default.prototype._getIconUrl;
@@ -100,12 +100,12 @@ function FormPage() {
     lat: "",
     lng: "",
     GoogleMapsLink: "",
+    type: "", 
   });
 
   const [errors, setErrors] = useState({});
   const [isEditMode, setIsEditMode] = useState(false);
   const [showMap, setShowMap] = useState(false);
-
   // ✅ Success & Error modals
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showErrorModal, setShowErrorModal] = useState(false);
@@ -131,6 +131,16 @@ function FormPage() {
     if (!formData.address) newErrors.address = "Address is required";
     return newErrors;
   };
+
+  const location = useLocation();
+  // ✅ Capture ?type=1 from URL
+  useEffect(() => {
+    const queryParams = new URLSearchParams(location.search);
+    const serviceType = queryParams.get("type");
+    if (serviceType) {
+      setFormData((prev) => ({ ...prev, type: serviceType }));
+    }
+  }, [location.search]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -180,7 +190,9 @@ function FormPage() {
           phone: "",
           email: "",
           address: "",
+          type: "",
         });
+
         setValue("");
 
       } catch (error) {
@@ -376,6 +388,7 @@ function FormPage() {
                   <p className="mx-3">{t("popup.para")}</p>
                   <div className="d-flex justify-content-center gap-3">
                     <button
+                      id="editBtn"
                       className="btn btn-outline-dark"
                       onClick={() => {
                         setShowSuccessModal(false);
@@ -385,7 +398,8 @@ function FormPage() {
                       {t("popup.editbtn")}
                     </button>
                     <button
-                      className="btn btn-outline-dark"
+                      className="btn btn-outline-dark d-flex flex-row justify-content-center align-items-center px-3 py-2 gap-2 rounded-4"
+                      id="goHomeBtn"
                       onClick={() => {
                         setShowSuccessModal(false);
                         navigate("/");
@@ -409,7 +423,7 @@ function FormPage() {
                   <p>{errorMessage}</p>
                   <div className="d-flex justify-content-center">
                     <button
-                      className="btn btn-dark"
+                      className="btn btn-outline-dark d-flex flex-row justify-content-center align-items-center px-3 py-2 gap-2 rounded-4"
                       onClick={() => setShowErrorModal(false)}
                     >
                       {t("popup.closebtn") || "Close"}
