@@ -1,4 +1,3 @@
-import { useState, useMemo } from "react";
 import countryList from "react-select-country-list";
 import "./ContactForm.css";
 import { useTranslation } from "react-i18next";
@@ -8,11 +7,13 @@ import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useNavigate } from "react-router-dom";
+import { useState, useMemo, useEffect } from "react";
 
 // ✅ Fix leaflet default marker icons
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon-2x.png",
+  iconRetinaUrl:
+    "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon-2x.png",
   iconUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
   shadowUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png",
 });
@@ -21,8 +22,21 @@ L.Icon.Default.mergeOptions({
 // 📍 Location Picker Modal
 // ======================
 function LocationPicker({ show, onClose, onSelect }) {
-  const [position, setPosition] = useState([24.7136, 46.6753]);
+  const [position, setPosition] = useState(null);
   const { t } = useTranslation();
+
+  useEffect(() => {
+    if (show && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          setPosition([pos.coords.latitude, pos.coords.longitude]);
+        },
+        () => {
+          setPosition([24.7136, 46.6753]);
+        }
+      );
+    }
+  }, [show]);
 
   function LocationMarker() {
     useMapEvents({
@@ -30,21 +44,33 @@ function LocationPicker({ show, onClose, onSelect }) {
         setPosition([e.latlng.lat, e.latlng.lng]);
       },
     });
-    return <Marker position={position} />;
+    return position ? <Marker position={position} /> : null;
   }
 
-  if (!show) return null;
+  if (!show || !position) return null;
 
   return (
-    <div className="modal fade show d-block" tabIndex="-1" style={{ background: "rgba(0,0,0,0.7)" }}>
+    <div
+      className="modal fade show d-block"
+      tabIndex="-1"
+      style={{ background: "rgba(0,0,0,0.7)" }}
+    >
       <div className="modal-dialog modal-lg modal-dialog-centered bg-transparent">
         <div className="modal-content text-center my-5 bg-white">
           <div className="modal-header">
             <h5>{t("contactus.Select Location")}</h5>
-            <button type="button" className="btn-close" onClick={onClose}></button>
+            <button
+              type="button"
+              className="btn-close"
+              onClick={onClose}
+            ></button>
           </div>
           <div className="modal-body" style={{ height: 400 }}>
-            <MapContainer center={position} zoom={13} style={{ height: "100%", width: "100%" }}>
+            <MapContainer
+              center={position}
+              zoom={13}
+              style={{ height: "100%", width: "100%" }}
+            >
               <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
               <LocationMarker />
             </MapContainer>
@@ -97,7 +123,8 @@ function ContactForm() {
     if (!formData.lname) newErrors.lname = "Last name is required";
     if (!formData.country) newErrors.country = "Country is required";
     if (!formData.phone) newErrors.phone = "Phone is required";
-    if (!/^[0-9]{7,}$/.test(formData.phone)) newErrors.phone = "Invalid phone number";
+    if (!/^[0-9]{7,}$/.test(formData.phone))
+      newErrors.phone = "Invalid phone number";
     if (!formData.email) newErrors.email = "Email is required";
     else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email))
       newErrors.email = "Invalid email format";
@@ -163,7 +190,9 @@ function ContactForm() {
             placeholder={t("contactus.phfname")}
             required
           />
-          {errors.fname && <div className="invalid-feedback d-block">{errors.fname}</div>}
+          {errors.fname && (
+            <div className="invalid-feedback d-block">{errors.fname}</div>
+          )}
         </div>
 
         <div className="col-sm-12 col-md-6">
@@ -178,7 +207,9 @@ function ContactForm() {
             placeholder={t("contactus.phlname")}
             required
           />
-          {errors.lname && <div className="invalid-feedback d-block">{errors.lname}</div>}
+          {errors.lname && (
+            <div className="invalid-feedback d-block">{errors.lname}</div>
+          )}
         </div>
 
         <div className="col-sm-12 col-md-6">
@@ -197,7 +228,9 @@ function ContactForm() {
               </option>
             ))}
           </select>
-          {errors.country && <div className="invalid-feedback d-block">{errors.country}</div>}
+          {errors.country && (
+            <div className="invalid-feedback d-block">{errors.country}</div>
+          )}
         </div>
 
         <div className="col-sm-12 col-md-6">
@@ -212,7 +245,9 @@ function ContactForm() {
             placeholder={t("contactus.phphone")}
             required
           />
-          {errors.phone && <div className="invalid-feedback d-block">{errors.phone}</div>}
+          {errors.phone && (
+            <div className="invalid-feedback d-block">{errors.phone}</div>
+          )}
         </div>
 
         <div className="col-12">
@@ -227,7 +262,9 @@ function ContactForm() {
             placeholder={t("contactus.phemail")}
             required
           />
-          {errors.email && <div className="invalid-feedback d-block">{errors.email}</div>}
+          {errors.email && (
+            <div className="invalid-feedback d-block">{errors.email}</div>
+          )}
         </div>
 
         <div className="col-12">
@@ -243,7 +280,9 @@ function ContactForm() {
             placeholder={t("contactus.phaddress")}
             required
           />
-          {errors.address && <div className="invalid-feedback d-block">{errors.address}</div>}
+          {errors.address && (
+            <div className="invalid-feedback d-block">{errors.address}</div>
+          )}
         </div>
 
         <div className="col-12">
@@ -260,12 +299,18 @@ function ContactForm() {
             placeholder="Write your message..."
             required
           />
-          {errors.message && <div className="invalid-feedback d-block">{errors.message}</div>}
+          {errors.message && (
+            <div className="invalid-feedback d-block">{errors.message}</div>
+          )}
         </div>
 
         <div className="col-md-4">
-          <button type="submit" className="btn btn-dark rounded-4 px-4 py-2" id="subBtn">
-            {t("contactus.button")}
+          <button
+            type="submit"
+            className="btn btn-dark rounded-4 px-4 py-2"
+            id="subBtn"
+          >
+            {t("contactus.link")}
           </button>
         </div>
       </form>
@@ -280,7 +325,10 @@ function ContactForm() {
               <h2 className="my-3">{t("popup.title")}</h2>
               <p className="mx-3">{t("popup.para")}</p>
               <div className="d-flex justify-content-center gap-3">
-                <button className="btn btn-outline-dark" onClick={handleSubmitok}>
+                <button
+                  className="btn btn-outline-dark"
+                  onClick={handleSubmitok}
+                >
                   {t("popup.confirmbtn")}
                 </button>
               </div>
@@ -299,7 +347,8 @@ function ContactForm() {
               `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`
             );
             const data = await response.json();
-            const formattedAddress = data.display_name || `Lat: ${lat}, Lng: ${lng}`;
+            const formattedAddress =
+              data.display_name || `Lat: ${lat}, Lng: ${lng}`;
             setFormData((prev) => ({
               ...prev,
               address: formattedAddress,

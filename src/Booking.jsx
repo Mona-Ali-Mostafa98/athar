@@ -1,5 +1,5 @@
 import bookingimg from "./assets/booking-image.svg";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import countryList from "react-select-country-list";
 import verify from "./assets/verify.svg";
 import Nav from "./Nav";
@@ -21,8 +21,21 @@ L.Icon.Default.mergeOptions({
 });
 
 function LocationPicker({ show, onClose, onSelect }) {
-  const [position, setPosition] = useState([24.7136, 46.6753]); // Default: Riyadh
+  const [position, setPosition] = useState(null);
   const { t } = useTranslation();
+
+  useEffect(() => {
+    if (show && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          setPosition([pos.coords.latitude, pos.coords.longitude]);
+        },
+        () => {
+          setPosition([24.7136, 46.6753]);
+        }
+      );
+    }
+  }, [show]);
 
   function LocationMarker() {
     useMapEvents({
@@ -30,20 +43,21 @@ function LocationPicker({ show, onClose, onSelect }) {
         setPosition([e.latlng.lat, e.latlng.lng]);
       },
     });
-    return <Marker position={position} />;
+    return position ? <Marker position={position} /> : null;
   }
 
-  if (!show) return null;
+  if (!show || !position) return null;
+
   return (
     <div
       className="modal fade show d-block"
       tabIndex="-1"
-      style={{ background: "rgba(0, 0, 0, 0.7)" }}
+      style={{ background: "rgba(0,0,0,0.7)" }}
     >
       <div className="modal-dialog modal-lg modal-dialog-centered bg-transparent">
         <div className="modal-content text-center my-5 bg-white">
           <div className="modal-header">
-            <h5>{t("booking.Select Location")}</h5>
+            <h5>{t("contactus.Select Location")}</h5>
             <button
               type="button"
               className="btn-close"
@@ -68,7 +82,7 @@ function LocationPicker({ show, onClose, onSelect }) {
                 onClose();
               }}
             >
-              {t("booking.Select This Location")}
+              {t("contactus.Select This Location")}
             </button>
           </div>
         </div>
@@ -76,7 +90,6 @@ function LocationPicker({ show, onClose, onSelect }) {
     </div>
   );
 }
-
 function FormPage() {
   const [showModal, setShowModal] = useState(false);
 

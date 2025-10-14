@@ -54,7 +54,9 @@
     "phemail": "أدخل بريدك الإلكتروني",
     "phaddress": "أدخل العنوان هنا",
     "phphone": "أدخل رقم هاتفك",
-    "link": "إرسال"
+    "link": "إرسال",
+    "Select Location": "اختر الموقع",
+    "Select This Location": "اختر هذا الموقع"
   },
   "contactpopup": {
     "title": "!شكرا لك",
