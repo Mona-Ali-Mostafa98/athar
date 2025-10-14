@@ -116,6 +116,8 @@
     "title": "Booking Confirmed",
     "para": "Thank you for choosing Athar. Our team will contact you shortly to schedule a site visit and confirm all the details.",
     "editbtn": "Edit booking",
-    "confirmbtn": "Go home"
+    "confirmbtn": "Go home",
+    "errorTitle": "Error",
+    "closebtn": "Close"
   }
 }

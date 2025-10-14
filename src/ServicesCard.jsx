@@ -15,7 +15,7 @@ function ServicesCard(props) {
         <div class="card-body servicescardtext">
           <h5 class="card-title">{props.title}</h5>
           <p class="card-text">{props.desc}</p>
-          <Link to={"/booking"} className="btn btn-primary" onClick={scrollToTop}>
+          <Link to={`/booking?type=${props.title}`} className="btn btn-primary" onClick={scrollToTop}>
             {props.link}
           </Link>
         </div>

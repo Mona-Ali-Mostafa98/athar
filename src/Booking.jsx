@@ -20,6 +20,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png",
 });
 
+// 🌍 Location Picker Modal Component
 function LocationPicker({ show, onClose, onSelect }) {
   const [position, setPosition] = useState(null);
   const { t } = useTranslation();
@@ -58,11 +59,7 @@ function LocationPicker({ show, onClose, onSelect }) {
         <div className="modal-content text-center my-5 bg-white">
           <div className="modal-header">
             <h5>{t("contactus.Select Location")}</h5>
-            <button
-              type="button"
-              className="btn-close"
-              onClick={onClose}
-            ></button>
+            <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
           <div className="modal-body" style={{ height: 400 }}>
             <MapContainer
@@ -90,9 +87,9 @@ function LocationPicker({ show, onClose, onSelect }) {
     </div>
   );
 }
-function FormPage() {
-  const [showModal, setShowModal] = useState(false);
 
+// 🧾 Main Booking Form Component
+function FormPage() {
   const [formData, setFormData] = useState({
     fname: "",
     lname: "",
@@ -108,6 +105,12 @@ function FormPage() {
   const [errors, setErrors] = useState({});
   const [isEditMode, setIsEditMode] = useState(false);
   const [showMap, setShowMap] = useState(false);
+
+  // ✅ Success & Error modals
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -141,27 +144,48 @@ function FormPage() {
     setFormData({ ...formData, country: e.target.value });
   };
 
+  // 📤 Submit handler with success/error modals
   const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
+
     if (Object.keys(validationErrors).length === 0) {
-      setShowModal(true);
-      if (isEditMode) {
-        // Update last booking
-        await fetch(`${API_URL}/booking/last`, {
-          method: "PUT",
+      try {
+        const url = isEditMode
+          ? `${API_URL}/booking/last`
+          : `${API_URL}/booking`;
+
+        const method = isEditMode ? "PUT" : "POST";
+
+        const response = await fetch(url, {
+          method,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData),
         });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          setErrorMessage(errorData.message || "Something went wrong!");
+          setShowErrorModal(true);
+          return;
+        }
+
+        setShowSuccessModal(true);
         setIsEditMode(false);
-      } else {
-        // Create new booking
-        await fetch(`${API_URL}/booking`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
+        setFormData({
+          fname: "",
+          lname: "",
+          country: "",
+          phone: "",
+          email: "",
+          address: "",
         });
+        setValue("");
+
+      } catch (error) {
+        setErrorMessage(error.message || "Network error occurred!");
+        setShowErrorModal(true);
       }
     }
   };
@@ -182,7 +206,7 @@ function FormPage() {
                     </span>
                   </label>
                   <input
-                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                    className={`form-control bg-transparent border border-dark rounded-4${
                       errors.fname ? " is-invalid" : ""
                     }`}
                     type="text"
@@ -207,7 +231,7 @@ function FormPage() {
                     </span>
                   </label>
                   <input
-                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                    className={`form-control bg-transparent border border-dark rounded-4${
                       errors.lname ? " is-invalid" : ""
                     }`}
                     type="text"
@@ -225,11 +249,9 @@ function FormPage() {
                 </div>
 
                 <div className="col-md-6 col-6">
-                  <label className="form-label">
-                    {t("booking.countrycode")}
-                  </label>
+                  <label className="form-label">{t("booking.countrycode")}</label>
                   <select
-                    className={`form-select form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                    className={`form-select bg-transparent border border-dark rounded-4${
                       errors.country ? " is-invalid" : ""
                     }`}
                     value={value}
@@ -258,7 +280,7 @@ function FormPage() {
                     </span>
                   </label>
                   <input
-                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                    className={`form-control bg-transparent border border-dark rounded-4${
                       errors.phone ? " is-invalid" : ""
                     }`}
                     type="tel"
@@ -278,7 +300,7 @@ function FormPage() {
                 <div className="col-12">
                   <label className="form-label">{t("booking.email")}</label>
                   <input
-                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                    className={`form-control bg-transparent border border-dark rounded-4${
                       errors.email ? " is-invalid" : ""
                     }`}
                     type="email"
@@ -302,7 +324,7 @@ function FormPage() {
                     </span>
                   </label>
                   <input
-                    className={`form-control bg-transparent d-flex flex-row justify-content-end align-items-center px-3 py-2 gap-2 border border-dark rounded-4 align-self-stretch${
+                    className={`form-control bg-transparent border border-dark rounded-4${
                       errors.address ? " is-invalid" : ""
                     }`}
                     type="text"
@@ -310,7 +332,6 @@ function FormPage() {
                     placeholder={t("booking.phaddress")}
                     name="address"
                     value={formData.address}
-                    onChange={handleChange}
                     onClick={() => setShowMap(true)}
                     readOnly
                   />
@@ -324,7 +345,7 @@ function FormPage() {
                 <div className="col-md-4 col-12">
                   <button
                     type="submit"
-                    className="d-flex flex-row justify-content-center align-items-center py-2 px-4 gap-2 rounded-4 custom-btn"
+                    className="d-flex justify-content-center align-items-center py-2 px-4 gap-2 rounded-4 custom-btn"
                     id="subBtn"
                   >
                     {t("booking.button")}
@@ -333,6 +354,7 @@ function FormPage() {
               </form>
             </div>
 
+            {/* --- Image --- */}
             <div className="col-md-6 text-center mt-4 mt-md-0">
               <img
                 src={bookingimg}
@@ -341,12 +363,14 @@ function FormPage() {
               />
             </div>
           </div>
-          {showModal && (
-            <div className="modal fade show d-block " tabIndex="-1">
+
+          {/* ✅ Success Modal */}
+          {showSuccessModal && (
+            <div className="modal fade show d-block" tabIndex="-1">
               <div className="modal-dialog modal-dialog-centered bg-transparent">
                 <div className="modal-content text-center my-5 py-5 bg-white">
                   <div>
-                    <img src={verify} />
+                    <img src={verify} alt="Success" />
                   </div>
                   <h2 className="my-3">{t("popup.title")}</h2>
                   <p className="mx-3">{t("popup.para")}</p>
@@ -354,31 +378,17 @@ function FormPage() {
                     <button
                       className="btn btn-outline-dark"
                       onClick={() => {
-                        // Hide modal, enable edit mode
-                        setShowModal(false);
+                        setShowSuccessModal(false);
                         setIsEditMode(true);
                       }}
-                      id="editBtn"
                     >
                       {t("popup.editbtn")}
                     </button>
                     <button
-                      className="btn btn-outline-dark d-flex flex-row justify-content-center align-items-center px-3 py-2 gap-2 rounded-4"
-                      id="goHomeBtn"
+                      className="btn btn-outline-dark"
                       onClick={() => {
-                        setShowModal(false);
-                        setFormData({
-                          fname: "",
-                          lname: "",
-                          country: "",
-                          phone: "",
-                          email: "",
-                          address: "",
-                        });
-                        setValue("");
-                        setIsEditMode(false);
-                        document.querySelector("form").reset();
-                        navigate("/"); // 👈 Redirect to Home page
+                        setShowSuccessModal(false);
+                        navigate("/");
                       }}
                     >
                       {t("popup.confirmbtn")}
@@ -388,6 +398,29 @@ function FormPage() {
               </div>
             </div>
           )}
+
+          {/* ⚠️ Error Modal */}
+          {showErrorModal && (
+            <div className="modal fade show d-block" tabIndex="-1">
+              <div className="modal-dialog modal-dialog-centered bg-transparent">
+                <div className="modal-content text-center my-5 py-5 bg-white">
+                  <div className="text-danger fs-1 mb-3">⚠️</div>
+                  <h3 className="mb-3">{t("popup.errorTitle") || "Error"}</h3>
+                  <p>{errorMessage}</p>
+                  <div className="d-flex justify-content-center">
+                    <button
+                      className="btn btn-dark"
+                      onClick={() => setShowErrorModal(false)}
+                    >
+                      {t("popup.closebtn") || "Close"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 🌍 Map Modal */}
           <LocationPicker
             show={showMap}
             onClose={() => setShowMap(false)}
