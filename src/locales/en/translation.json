@@ -7,13 +7,13 @@
     "button": "Book an appointment"
   },
   "hero": {
-    "title": "\" Leave an Ather in Every Detail \"",
+    "title": "\" Leave an Athar in Every Touch \"",
     "subtitle": " Specialists in Interior Design, Furniture, Curtains and Maintenance",
     "link": "Learn More"
   },
   "about": {
     "title": "About Us",
-    "para": "At Ather, we are committed to delivering high-quality furniture and curtain design, manufacturing, and maintenance services. With a team of experienced engineers and skilled technicians, we blend creativity with craftsmanship to bring elegance and comfort into every home. We believe that every detail leaves an Ather.",
+    "para": "At Athar, we are committed to delivering high-quality furniture and curtain design, manufacturing, and maintenance services. With a team of experienced engineers and skilled technicians, we blend creativity with craftsmanship to bring elegance and comfort into every home. We believe that every touch leaves an Athar.",
     "link": "Learn More"
   },
   "services": {
@@ -21,9 +21,9 @@
     "cardtitle1": "Interior Design",
     "cardtitle2": "Furniture & Curtains Care",
     "cardtitle3": "Furnishings & Curtains",
-    "cardpara1": "Providing engineering drawings, 3D designs, proposals and consultations.",
+    "cardpara1": "Providing technicial drawings, 3D designs, proposals and consultations.",
     "cardpara2": "Larger interior furnishings, upholstery fabrics, and grass maintenance. ",
-    "cardpara3": "Custom furniture and curtains made to your design with high quality.",
+    "cardpara3": "Custom furniture and curtains made to you with high quality.",
     "link": "Book an appointment"
   },
   "choose": {
@@ -33,7 +33,7 @@
     "header3": " Complete Care",
     "header4": "Tailored to Your Style",
     "para1": " Years of expertise in furniture and curtain design and services.",
-    "para2": "We use premium fabrics and finishing for lasting comfort.",
+    "para2": "We use premium fabrics and wood for lasting comfort.",
     "para3": " From design to manufacturing and maintenance – all in one place.",
     "para4": " Custom solutions made to fit your home and taste."
   },
@@ -56,7 +56,8 @@
     "phphone": "Enter your phone number",
     "link": "Submit",
     "Select Location": "Select Location",
-    "Select This Location": "Select This Location"
+    "Select This Location": "Select This Location",
+    "inputmessage": "Write your message..."
   },
   "contactpopup": {
     "title": "Thank you!",
@@ -87,12 +88,12 @@
   "aboutsection": {
     "about": "About Us",
     "para1": "Excellence is not an option... it's the foundation of every detail. At Athar, we believe that every space tells a story — and our mission is to make yours unforgettable. We don’t just design or manufacture furniture; we create experiences that bring comfort, elegance, and functionality together in perfect harmony.",
-    "para2": "From meticulous interior design to custom furniture & curtains, and from upholstery to complete maintenance solutions, our team of skilled engineers and craftsmen work with passion and precision to deliver results that last.Choose professionalism. Choose quality. Choose “Ather” because your space deserves nothing less than excellence."
+    "para2": "From meticulous interior design to custom furniture & curtains, and from upholstery to complete maintenance solutions, our team of skilled engineers and craftsmen work with passion and precision to deliver results that last.Choose professionalism. Choose quality. Choose “Athar” because your space deserves nothing less than excellence."
   },
   "servicesSec": {
-    "subtitle": "Because all you'll ever buy is an oil well ...",
+    "subtitle": "Because every space deserves to be exceptional ...",
     "para1": "We don't just offer interior design or maintenance; we create an experience that honors your taste, combining heritage, nature, and quality.",
-    "para2": "We believe that every detail in the spider's nest is carefully considered. We strive to provide solutions that range from sophisticated design to meticulous care for every piece of furniture, creating an environment where you can live with pride, an oasis."
+    "para2": "We believe that every detail in the design is carefully considered. We strive to provide solutions that range from sophisticated design to meticulous care for every piece of furniture, creating an environment where you can live with pride, and comfort."
   },
   "booking": {
     "fname": "First Name",

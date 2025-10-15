@@ -296,7 +296,8 @@ function ContactForm() {
             className={`form-control${errors.message ? " is-invalid" : ""}`}
             value={formData.message}
             onChange={handleChange}
-            placeholder="Write your message..."
+            // placeholder="Write your message..."
+            placeholder={t("contactus.inputmessage")}
             required
           />
           {errors.message && (
